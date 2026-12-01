@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLDWAKE: The Banda Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f0e4c4; --ink:#17121c; --mustard:#f2a93b; --teal:#1f8a80; --red:#d4452b;
+  --sea:#177e78; --sea2:#0f5f63; --dark:#15101a;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{background:#0a0e14; height:100%;}
+body{font-family:"Barlow Condensed","Arial Narrow",sans-serif; color:var(--ink); overflow:hidden;}
+#scaler{transform-origin:top left;}
+#stage{position:relative; width:1280px; height:800px; background:radial-gradient(1200px 700px at 50% 30%, #1a8a80, #0d5560 75%); overflow:hidden;}
+/* ---------- header ---------- */
+#ttl{position:absolute; left:10px; top:2px; width:246px; z-index:3;}
+#ttl h1{font-family:"Alfa Slab One",serif; font-size:37px; letter-spacing:1px; color:var(--mustard); text-shadow:3px 3px 0 var(--ink); line-height:1;}
+#ttl p{font-weight:800; font-size:11.5px; letter-spacing:1.6px; color:#fff6dc; margin-top:3px; text-shadow:1.5px 1.5px 0 var(--ink); white-space:nowrap;}
+#stormbox{position:absolute; left:392px; top:6px; width:340px; background:var(--dark); border:2px solid var(--mustard); color:var(--paper); padding:4px 12px 5px; text-align:left; z-index:3;}
+#stormbox .lab{font-weight:800; font-size:14px; letter-spacing:1px; color:var(--mustard); line-height:1.05;}
+#stormbox .leg{font-weight:600; font-size:13px; letter-spacing:2px; color:#cfc4a4;}
+#stormTime{position:absolute; right:120px; top:3px; font-family:"Alfa Slab One",serif; font-size:32px; color:#ef5b3a;}
+#stormBar{position:absolute; right:10px; top:21px; width:100px; height:9px; background:#3a3348;}
+#stormFill{height:100%; background:var(--mustard); width:100%;}
+#mult{position:absolute; left:392px; top:52px; width:340px; display:flex; gap:0; z-index:3;}
+#mult span{flex:1; text-align:center; font-weight:800; font-size:12.5px; white-space:nowrap; padding:2px 0 3px; background:rgba(21,16,26,.55); color:#bdb098; border-bottom:2px solid rgba(0,0,0,.35);}
+#mult span.on{background:var(--mustard); color:var(--ink);}
+#scoreboxes{position:absolute; right:8px; top:6px; display:flex; gap:8px;}
+.sbox{background:var(--dark); border:2px solid var(--mustard); width:76px; text-align:center; padding:3px 0 4px;}
+.sbox .k{font-weight:800; font-size:12px; letter-spacing:2px; color:#cfc4a4;}
+.sbox .v{font-family:"Alfa Slab One",serif; font-size:24px; color:var(--mustard); line-height:1;}
+/* ---------- paper panels ---------- */
+.paper{background:var(--paper); border:2px solid var(--ink); box-shadow:0 3px 0 rgba(0,0,0,.4); padding:7px 10px 6px; position:relative; margin-bottom:11px;}
+.paper::before{content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%); width:44px; height:11px; background:#c8892a; border:2px solid var(--ink);}
+.paper h3{font-family:"Alfa Slab One",serif; font-size:16.5px; font-weight:400; margin-bottom:4px;}
+.paper h3 .sub{float:right; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:12px; letter-spacing:1px; color:#6d6249;}
+aside{position:absolute; top:62px; bottom:8px; overflow:visible;}
+#leftBar{left:8px; width:224px;}
+#rightBar{right:8px; width:234px;}
+/* mission */
+#goals{list-style:none;}
+#goals li{display:flex; gap:7px; align-items:flex-start; font-weight:600; font-size:16.5px; line-height:1.12; padding:1.5px 0;}
+#goals li .box{flex:0 0 15px; width:15px; height:15px; border:2px solid var(--ink); margin-top:1px; text-align:center; font-size:12px; line-height:12px; font-weight:800; background:#fff8e2;}
+#goals li.ok span{color:var(--teal); font-weight:800;}
+#goals li.ok .box{color:var(--teal); border-color:var(--teal);}
+#goals li.bad span{color:var(--red); font-weight:800;}
+#goals li.bad .box{color:var(--red); border-color:var(--red);}
+#goals li.done0 .box{color:#b97e14;}
+/* chart */
+#minimap{display:block; margin:2px auto 4px;}
+#chartInfo{text-align:center; font-weight:800; font-size:13.5px; letter-spacing:.6px; line-height:1.25;}
+/* radio */
+#radioPanel{display:flex; gap:9px;}
+#avatar{flex:0 0 46px; width:46px; height:46px; border-radius:50%; background:var(--mustard); border:2px solid var(--ink); position:relative; overflow:hidden;}
+#avatar .face{position:absolute; left:50%; top:55%; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:50%; background:#f2c184; border:2px solid var(--ink);}
+#avatar .hat{position:absolute; left:50%; top:6px; transform:translateX(-50%); width:32px; height:12px; background:var(--red); border:2px solid var(--ink); border-radius:8px 8px 2px 2px;}
+#avatar .eye{position:absolute; top:26px; width:3.5px; height:3.5px; border-radius:50%; background:var(--ink);}
+#radioTxt .who{font-weight:800; font-size:13px; letter-spacing:1px;}
+#radioTxt .who b{color:#8a5a10;}
+#radioTxt{flex:1; min-width:0;}
+#radioMsg{font-weight:600; font-size:15.5px; line-height:1.18; overflow-wrap:break-word;}
+#goals li span:last-child{min-width:0; overflow-wrap:break-word;}
+/* gold */
+#goldGrid{display:grid; grid-template-columns:repeat(20,1fr); gap:2px; margin:3px 0 6px;}
+#goldGrid i{height:9px; background:#e8c268; border:1px solid #9a741f;}
+#goldGrid i.full{background:var(--mustard); border-color:#7a5510; box-shadow:inset 0 0 0 1px #ffe9a8;}
+#goldGrid i.off{background:#d9cba6; border-color:#b3a67f; opacity:.55;}
+.grow{display:flex; align-items:center; gap:6px; margin:3px 0;}
+.grow .l{width:98px; white-space:nowrap; font-weight:600; font-size:16px;}
+.grow b{font-family:"Alfa Slab One",serif; font-weight:400; font-size:15px; margin-left:auto;}
+.bar{flex:1; height:11px; background:#d8cba6; border:1.5px solid var(--ink); position:relative;}
+.bar i{position:absolute; left:0; top:0; bottom:0; background:var(--teal);}
+.bar.warn i{background:var(--mustard);} .bar.bad i{background:var(--red);}
+/* crew */
+.crewRow{display:flex; align-items:center; gap:6px; margin:2.5px 0;}
+.crewRow .l{width:101px; white-space:nowrap; font-weight:600; font-size:16.5px;}
+.stepper{display:flex; align-items:center; gap:5px; margin-left:auto;}
+.stepper button{width:21px; height:21px; background:var(--ink); color:var(--paper); border:2px solid var(--ink); font-weight:800; font-size:15px; line-height:1; cursor:pointer; padding:0;}
+.stepper button:active{background:var(--mustard); color:var(--ink);}
+.stepper b{font-family:"Alfa Slab One",serif; font-weight:400; font-size:16px; min-width:24px; text-align:center;}
+.crewNote{font-weight:800; font-size:11.5px; letter-spacing:.4px; margin-top:4px; line-height:1.25;}
+.reloadRow{display:flex; align-items:center; gap:6px; margin:2.5px 0;}
+.reloadRow .l{width:98px; white-space:nowrap; font-weight:600; font-size:15.5px;}
+/* context + decisions */
+#contextPanel{display:none; border-color:var(--red); box-shadow:0 3px 0 rgba(0,0,0,.4), inset 0 0 0 2px var(--red);}
+#contextPanel h3{color:var(--red);}
+#contextPanel p{font-weight:600; font-size:15.5px; line-height:1.3;}
+#contextPanel p b.k{background:var(--paper); border:1.5px solid var(--ink); padding:0 4px; font-weight:800;}
+.dbtn{display:flex; align-items:center; width:100%; background:var(--dark); color:var(--paper); border:2px solid var(--ink); padding:6px 9px; margin:5px 0; cursor:pointer; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:16.5px; letter-spacing:.5px; text-align:left;}
+.dbtn:hover{background:#2a2135;}
+.dbtn .key{margin-left:auto; background:var(--paper); color:var(--ink); padding:0 6px; font-size:14px; border:1.5px solid var(--ink);}
+.dbtn:disabled{opacity:.45; cursor:default;}
+/* ---------- v5 additions ---------- */
+#commStrip{position:absolute; left:392px; top:78px; width:340px; background:rgba(21,16,26,.78); border:2px solid var(--ink); color:var(--paper); font-weight:800; font-size:13.5px; letter-spacing:.6px; padding:3px 10px; z-index:3; white-space:nowrap; overflow:hidden;}
+#commStrip b{color:var(--mustard);}
+#rankLine{position:absolute; right:8px; top:64px; background:var(--dark); border:2px solid var(--mustard); color:var(--mustard); font-family:"Alfa Slab One",serif; font-size:15px; padding:3px 12px; z-index:3; letter-spacing:.5px;}
+#rankLine span{color:#cfc4a4; font-family:"Barlow Condensed",sans-serif; font-weight:800; font-size:12.5px; letter-spacing:1px;}
+/* full-stage shot scenes (cover + chart) */
+.fullScene{position:absolute; inset:0; display:none; z-index:30;}
+.fullScene canvas{display:block;}
+/* boarding overlay */
+#board{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; background:linear-gradient(180deg,#123043 0%,#175263 55%,#0d4a52 100%); z-index:22; padding:18px 20px 14px;}
+#boardTitle{font-family:"Alfa Slab One",serif; font-size:64px; color:#fff6dc; line-height:1; text-shadow:4px 4px 0 var(--ink); letter-spacing:1px;}
+#boardSub{font-family:"Alfa Slab One",serif; font-size:21px; color:var(--mustard); margin:6px 0 4px; text-shadow:2px 2px 0 var(--ink); text-align:center;}
+#boardBars{display:flex; justify-content:space-between; width:100%; margin:8px 0 2px;}
+.bbar{width:46%;}
+.bbar .bl{font-weight:800; font-size:19px; color:#fff6dc; letter-spacing:1px; text-shadow:1.5px 1.5px 0 var(--ink);}
+.bbar .bl b{font-family:"Alfa Slab One",serif; font-weight:400; font-size:17px;}
+.bbar .track{height:15px; background:rgba(10,14,20,.65); border:2px solid var(--ink); margin-top:3px;}
+.bbar .fill{height:100%;}
+.bbar.right{text-align:right;}
+#boardNote{width:100%; text-align:center; font-weight:800; font-size:15.5px; color:#ffd76a; letter-spacing:.6px; text-shadow:1.5px 1.5px 0 var(--ink); min-height:20px;}
+#boardSea{display:block; margin-top:2px;}
+#boardLog{width:100%; background:var(--paper); border:2px solid var(--ink); box-shadow:0 3px 0 rgba(0,0,0,.4); padding:10px 16px 9px; margin-top:8px; min-height:104px;}
+#boardLog p{font-weight:600; font-size:18.5px; line-height:1.32;}
+#boardLog p b{font-weight:800;}
+#boardLog p .rd{color:var(--teal); font-weight:800;}
+#boardBtns{display:flex; gap:18px; margin-top:12px;}
+.bbtn{background:var(--paper); border:2.5px solid var(--ink); font-family:"Alfa Slab One",serif; font-size:19px; padding:9px 20px; cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,.4);}
+.bbtn.sel{background:var(--mustard);}
+.bbtn .key{background:var(--ink); color:var(--paper); padding:0 7px; margin-left:8px; font-size:15px;}
+/* end overlay v5: three panels */
+#endPlunder{width:308px;}
+#endPlunder h3{font-size:19px;}
+.plRow{display:flex; align-items:baseline; gap:7px; font-weight:600; font-size:17.5px; padding:1.5px 0;}
+.plRow .sw{flex:0 0 13px; width:13px; height:13px; border:1.5px solid var(--ink); align-self:center;}
+.plRow .t{margin-left:auto; font-weight:800;}
+.plRow .w{flex:0 0 52px; text-align:right; font-family:"Alfa Slab One",serif; font-weight:400; font-size:16px;}
+.plTot{border-top:2px solid var(--ink); margin-top:6px; padding-top:5px; font-weight:800; font-size:17px; display:flex;}
+.plTot b{margin-left:auto; font-family:"Alfa Slab One",serif; font-weight:400; color:var(--red); font-size:19px;}
+#endLeft{width:492px;}
+#endRight{width:392px;}
+#notoriety h3{font-size:19px;}
+#notoriety h3 .sub{color:var(--red); font-family:"Alfa Slab One",serif; font-size:14px;}
+.ntRow{display:flex; align-items:center; border:2px solid #b3a67f; padding:3.5px 10px; margin:4.5px 0; font-weight:800; font-size:16.5px; letter-spacing:.6px; color:#6d6249; background:rgba(255,248,226,.5);}
+.ntRow .th{margin-left:auto; font-family:"Alfa Slab One",serif; font-weight:400; font-size:15.5px;}
+.ntRow.cur{background:var(--mustard); color:var(--ink); border-color:var(--ink);}
+.ntRow.done{color:var(--ink); border-color:var(--ink);}
+#featRow{margin-top:9px; font-weight:800; font-size:13px; letter-spacing:1px; color:#6d6249;}
+#featGlyphs{font-size:19px; letter-spacing:2px; margin-top:2px; color:#b3a67f;}
+#featGlyphs .got{color:var(--red);}
+#voyageStrip{margin-top:12px; background:var(--dark); color:var(--paper); border:2px solid var(--mustard); font-family:"Alfa Slab One",serif; font-size:18.5px; padding:6px 26px; letter-spacing:.6px;}
+#endOverlay .bbtn{margin-top:14px;}
+/* ---------- center column ---------- */
+#center{position:absolute; left:244px; top:78px; width:772px;}
+#horizonBox{border:2.5px solid var(--mustard); outline:2px solid var(--ink); background:#123; height:110px; position:relative; margin-bottom:6px;}
+#horizon{display:block;}
+#seaWrap{position:relative; width:772px; height:452px; border:2.5px solid rgba(23,18,28,.65);}
+#sea{display:block;}
+#toast{position:absolute; top:24px; left:50%; transform:translateX(-50%); font-family:"Alfa Slab One",serif; font-size:27px; color:#fff6dc; text-shadow:3px 3px 0 var(--ink), -1.5px -1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink); text-align:center; max-width:88%; transition:opacity .4s; pointer-events:none; z-index:5; opacity:0;}
+/* trading post overlay (stage level) */
+#pick{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:rgba(8,22,28,.66); z-index:20;}
+#pickTitle{font-family:"Alfa Slab One",serif; font-weight:400; color:var(--mustard); font-size:88px; line-height:1; text-shadow:5px 5px 0 var(--ink); letter-spacing:1px;}
+#pickBanner{background:var(--red); color:#fff6dc; font-family:"Alfa Slab One",serif; font-size:19.5px; padding:7px 26px; margin:14px 0 30px; box-shadow:0 3px 0 rgba(0,0,0,.45); white-space:nowrap;}
+#cards{display:flex; gap:22px; justify-content:center;}
+.card{width:296px; margin:0; cursor:pointer; padding:20px 18px 0; display:flex; flex-direction:column; transition:transform .12s; min-height:252px;}
+.card:hover{transform:translateY(-5px);}
+.card .chead{display:flex; gap:12px; align-items:flex-start;}
+.card .icon{font-size:34px; line-height:1; color:var(--ink);}
+.card h4{font-family:"Alfa Slab One",serif; font-weight:400; font-size:29px; line-height:1.08;}
+.card p{margin:12px 0 14px; flex:1; font-size:18.5px; font-weight:600; line-height:1.3;}
+.card .cost{background:var(--dark); color:var(--paper); margin:0 -18px -6px; padding:9px 12px; font-family:"Alfa Slab One",serif; font-size:24px; text-align:center;}
+.card .k{position:absolute; top:10px; right:12px; font-weight:800; font-size:17px; color:#6d6249;}
+/* end overlay (stage level, two panels) */
+#endOverlay{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:rgba(8,22,28,.74); z-index:21;}
+#endBigTitle{font-family:"Alfa Slab One",serif; color:var(--mustard); font-size:58px; line-height:1; text-shadow:5px 5px 0 var(--ink); letter-spacing:1px;}
+#endBanner{background:var(--red); color:#fff6dc; font-family:"Alfa Slab One",serif; font-size:20px; padding:6px 30px; margin:10px 0 16px; box-shadow:0 3px 0 rgba(0,0,0,.45); white-space:nowrap;}
+#endPanels{display:flex; gap:20px; align-items:stretch;}
+.endPanelBox{margin:0; padding:14px 16px 12px;}
+#endLeft{width:492px;}
+#endRight{width:392px; position:relative;}
+.endKick{font-weight:800; font-size:13px; letter-spacing:2px; color:#6d6249;}
+#endLeft h2{font-family:"Alfa Slab One",serif; font-weight:400; font-size:33px; color:var(--red); margin:1px 0 8px;}
+#voyageChart{display:block; border:2px solid var(--ink); background:#f7edd0;}
+#chartLegend{font-weight:800; font-size:12.5px; letter-spacing:.4px; margin-top:7px; line-height:1.45;}
+#chartLegend .sp{color:var(--red);} #chartLegend .hl{color:var(--teal);}
+#gradeBox{float:left; width:104px; height:104px; border:5px solid var(--red); color:var(--red); font-family:"Alfa Slab One",serif; font-size:64px; text-align:center; line-height:98px; transform:rotate(-5deg); margin:2px 16px 6px 0; background:rgba(212,69,43,.06);}
+#finalLab{font-weight:800; font-size:14px; letter-spacing:2px; color:#6d6249; padding-top:8px;}
+#finalScore{font-family:"Alfa Slab One",serif; font-size:56px; line-height:1;}
+#bestStamp{position:absolute; right:14px; bottom:10px; top:auto; border:3.5px solid var(--red); color:var(--red); font-family:"Alfa Slab One",serif; font-size:19px; padding:3px 12px; transform:rotate(5deg); background:rgba(240,228,196,.9); display:none;}
+#tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:12px; clear:both;}
+.tile{border:2px solid var(--mustard); padding:4px 8px 5px; background:var(--dark); color:var(--paper);}
+.tile .k{font-weight:800; font-size:11px; letter-spacing:.6px; color:#cfc4a4; white-space:nowrap;}
+.tile .v{font-family:"Alfa Slab One",serif; font-size:22px; color:var(--mustard);}
+#legLab2{font-weight:800; font-size:13px; letter-spacing:2px; color:#6d6249; margin-top:13px;}
+#legChart{display:flex; align-items:flex-end; gap:26px; height:80px; border:2px solid var(--ink); background:#f7edd0; padding:8px 22px 0; margin-top:5px;}
+.legCol{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+.legCol .col{width:100%; background:var(--mustard); border:2px solid var(--ink); border-bottom:none;}
+.legCol .cl{font-weight:800; font-size:13.5px; margin-top:4px;}
+#againBtn{margin-top:20px; background:var(--dark); color:var(--paper); border:2.5px solid var(--mustard); font-family:"Alfa Slab One",serif; font-size:17px; padding:8px 22px; cursor:pointer;}
+#againBtn .key{background:var(--paper); color:var(--ink); padding:0 7px; margin-left:8px; font-size:15px;}
+/* ---------- instruments ---------- */
+#instruments{position:absolute; left:244px; top:646px; width:772px; background:var(--dark); border:2.5px solid var(--mustard); outline:2px solid var(--ink); padding:6px 12px 5px;}
+#lamps{display:flex; gap:7px;}
+.lamp{flex:1; text-align:center; font-weight:800; font-size:12.5px; letter-spacing:.5px; padding:2px 0; background:#241c30; color:#5d5470; border:1.5px solid #0c0912;}
+.lamp.on-red{background:var(--red); color:#fff;}
+.lamp.on-green{background:#2e8b57; color:#fff;}
+.lamp.on-mustard{background:var(--mustard); color:var(--ink);}
+#gaugeRow{display:flex; align-items:flex-start; gap:8px; margin-top:4px;}
+.gauge{display:block;}
+#sailBox{margin-left:auto; text-align:center; color:var(--mustard); font-weight:800; font-size:13px; letter-spacing:1px;}
+#sailSlider{writing-mode:vertical-lr; direction:rtl; width:22px; height:86px; accent-color:var(--mustard); cursor:pointer;}
+#controls{position:absolute; left:244px; top:782px; width:772px; height:16px; line-height:14px; text-align:center; font-weight:800; font-size:12px; letter-spacing:.6px; color:var(--mustard); text-shadow:1.5px 1.5px 0 var(--ink);}
+#controls b{color:#fff6dc;}
+</style>
+</head>
+<body>
+<div id="scaler"><div id="stage">
+  <div id="ttl"><h1>GOLDWAKE</h1><p>THE BANDA RUN &middot; BANDA SEA 1667</p></div>
+  <div id="stormbox"><div class="lab">STORM IN</div><div class="leg" id="legLab">LEG 1 / 3</div><div id="stormTime">5:30</div><div id="stormBar"><div id="stormFill"></div></div></div>
+  <div id="commStrip">LETTER <b>1 OF 14</b> &middot; SINK ONE SHIP &middot; <b>+400</b></div>
+  <div id="mult"><span data-m="1">CALM &times;1</span><span data-m="2">SMOOTH &times;2</span><span data-m="4">SURGING &times;4</span><span data-m="8">ON THE RAIL &times;8</span></div>
+  <div id="scoreboxes">
+    <div class="sbox"><div class="k">GOLD</div><div class="v" id="sbGold">40</div></div>
+    <div class="sbox"><div class="k">SCORE</div><div class="v" id="sbScore">0</div></div>
+    <div class="sbox"><div class="k">BEST</div><div class="v" id="sbBest">0</div></div>
+  </div>
+
+  <div id="rankLine">DECKHAND <span>RANK 1 OF 7</span></div>
+  <aside id="leftBar">
+    <div class="paper"><h3>Voyage Mission <span class="sub" id="goalCount">0 / 6</span></h3><ul id="goals"></ul></div>
+    <div class="paper"><h3>Sea Chart <span class="sub">ROTATING</span></h3><canvas id="minimap" width="190" height="190"></canvas><div id="chartInfo">BANDA NEIRA 14.8 NM &middot; WIND FROM THE NORTH</div></div>
+    <div class="paper" id="radioPanel"><div id="avatar"><div class="hat"></div><div class="face"></div><div class="eye" style="left:16px"></div><div class="eye" style="left:27px"></div></div><div id="radioTxt"><div class="who">DAENG MAPPA &middot; <b>HELMSMAN</b></div><div id="radioMsg"></div></div></div>
+  </aside>
+
+  <div id="center">
+    <div id="horizonBox"><canvas id="horizon" width="766" height="106"></canvas></div>
+    <div id="seaWrap">
+      <canvas id="sea" width="772" height="452"></canvas>
+      <div id="toast"></div>
+    </div>
+  </div>
+
+  <div id="pick">
+    <div id="pickTitle">TRADING POST</div>
+    <div id="pickBanner">Choose 1 of 3 &middot; leg 1 complete &middot; every minute at the dock brings the storm closer</div>
+    <div id="cards"></div>
+  </div>
+
+  <div id="endOverlay">
+    <div id="endBigTitle">THE GOLD IS LANDED</div>
+    <div id="endBanner">Into Banda Neira with 40 of 40 gold bars</div>
+    <div id="endPanels">
+      <div class="paper endPanelBox" id="endPlunder">
+        <h3>THE PLUNDER</h3>
+        <div id="plunderRows"></div>
+        <div class="plTot"><span>PLUNDER WORTH</span><b id="plunderWorth">0</b></div>
+        <div class="plTot" style="border-top:none;margin-top:0;"><span>COMMISSIONS DONE</span><b id="commDoneLine">0 OF 14</b></div>
+        <div class="plTot" style="border-top:none;margin-top:0;"><span>BY GUNFIRE / BOARDING</span><b id="prizeSplit">0 / 0</b></div>
+        <p style="font-weight:600;font-size:15.5px;line-height:1.3;margin-top:12px;">Gold is ballast: every bar landed is a bar earned, and every prize in the hold was taken under our own flag.</p>
+      </div>
+      <div class="paper endPanelBox" id="endLeft">
+        <div class="endKick">VOYAGE LOG &middot; FINAL</div>
+        <h2>WHAT HAPPENED</h2>
+        <canvas id="voyageChart" width="456" height="180"></canvas>
+        <div id="chartLegend"><span class="sp">&mdash; SPEED</span> &nbsp;<span class="hl">&mdash; HEEL</span> &nbsp;&middot;&nbsp; EVENTS: SHIP SUNK, TRADING POST, AGROUND, WIND SHIFT, BOARDING</div>
+        <div id="tiles"></div>
+        <div id="legLab2">SCORE PER LEG</div>
+        <div id="legChart"></div>
+      </div>
+      <div class="paper endPanelBox" id="endRight">
+        <div id="notoriety"><h3>NOTORIETY <span class="sub" id="rankLineEnd">RANK 1 OF 7</span></h3><div id="ntRows"></div></div>
+        <div style="margin-top:10px;">
+          <div id="gradeBox">A</div>
+          <div id="finalLab">FINAL SCORE</div>
+          <div id="finalScore">22,851</div>
+          <div id="bestStamp">&#9733; NEW BEST &#9733;</div>
+        </div>
+        <div id="featRow">FEATS <span id="featCount">0 OF 12</span><div id="featGlyphs"></div></div>
+      </div>
+    </div>
+    <div id="voyageStrip">VOYAGE: DAY 1 &middot; 0 PRIZES &middot; 0 PORTS MADE</div>
+    <button class="bbtn" id="againBtn">SAIL AGAIN <span class="key">R</span></button>
+  </div>
+
+  <div id="board">
+    <div id="boardTitle">BOARDING ACTION</div>
+    <div id="boardSub">AGAINST A CAPTAIN OF THE COMPANY</div>
+    <div id="boardBars">
+      <div class="bbar"><div class="bl">OUR BOARDERS &middot; <b id="bbOurTxt">24 OF 24 HANDS</b></div><div class="track"><div class="fill" id="bbOur" style="background:var(--teal);width:100%"></div></div></div>
+      <div class="bbar right"><div class="bl"><b id="bbHerTxt">48 OF 48 HANDS</b> &middot; HER DEFENDERS</div><div class="track"><div class="fill" id="bbHer" style="background:var(--red);width:100%"></div></div></div>
+    </div>
+    <div id="boardNote">GRAPPLES AWAY &mdash; THE CREWS MEET AT THE RAIL</div>
+    <canvas id="boardSea" width="1240" height="318"></canvas>
+    <div id="boardLog"></div>
+    <div id="boardBtns">
+      <button class="bbtn" data-bm="0">STORM THE POOP <span class="key">1</span></button>
+      <button class="bbtn" data-bm="1">HOLD THE RAIL <span class="key">2</span></button>
+      <button class="bbtn" data-bm="2">SLASH THE SHROUDS <span class="key">3</span></button>
+    </div>
+  </div>
+
+  <div class="fullScene" id="coverScene"><canvas id="coverCv" width="1280" height="800"></canvas></div>
+  <div class="fullScene" id="chartScene"><canvas id="chartCv" width="1280" height="800"></canvas></div>
+
+  <aside id="rightBar">
+    <div class="paper"><h3>Gold Load <span class="sub">GOLD BARS</span></h3><div id="goldGrid"></div>
+      <div class="grow"><span class="l">Gold intact</span><b id="goldNum">40</b></div>
+      <div class="grow"><span class="l">Ship's load</span><div class="bar" id="loadBar"><i style="width:97%"></i></div></div></div>
+    <div class="paper"><h3>The Ship <span class="sub" id="shipState">SOUND</span></h3>
+      <div class="grow"><span class="l">Hull</span><div class="bar" id="hullBar"><i style="width:100%"></i></div></div>
+      <div class="grow"><span class="l">Water in hold</span><div class="bar" id="floodBar"><i style="width:0%"></i></div></div>
+      <div class="grow"><span class="l">Heel</span><div class="bar" id="heelBar"><i style="width:0%"></i></div></div></div>
+    <div class="paper"><h3>Crew &middot; <span id="crewTotal">24</span> Hands</h3>
+      <div class="crewRow"><span class="l">Sails</span><span class="stepper"><button data-c="sails" data-d="-1">&minus;</button><b id="crewSails">10</b><button data-c="sails" data-d="1">+</button></span></div>
+      <div class="crewRow"><span class="l">Guns</span><span class="stepper"><button data-c="guns" data-d="-1">&minus;</button><b id="crewGuns">8</b><button data-c="guns" data-d="1">+</button></span></div>
+      <div class="crewRow"><span class="l">Pumps &amp; repairs</span><span class="stepper"><button data-c="pumps" data-d="-1">&minus;</button><b id="crewPumps">6</b><button data-c="pumps" data-d="1">+</button></span></div>
+      <div class="reloadRow"><span class="l">Port guns</span><div class="bar" id="rlPort"><i style="width:100%"></i></div></div>
+      <div class="reloadRow"><span class="l">Starboard guns</span><div class="bar" id="rlStbd"><i style="width:100%"></i></div></div>
+      <div class="crewNote" id="gunNote">3 GUNS PER SIDE &middot; GUN CREW SPEEDS RELOAD</div></div>
+    <div class="paper" id="contextPanel"><h3>ENEMY CLOSE</h3><p><b class="k">Q</b> / <b class="k">E</b> Fire when the enemy enters the arc<br><b class="k">B</b> Bribe: &minus;6 gold, nearby ships fall back<br>Close alongside to <b>BOARD</b> her and take the prize</p></div>
+    <div class="paper"><h3>Decisions</h3>
+      <button class="dbtn" id="btnDump">DUMP 3 GOLD <span class="key">G</span></button>
+      <button class="dbtn" id="btnGun">BUY A GUN &minus;4 GOLD <span class="key">C</span></button>
+      <button class="dbtn" id="btnBribe">BRIBE &minus;6 GOLD <span class="key">B</span></button></div>
+  </aside>
+
+  <div id="instruments">
+    <div id="lamps">
+      <div class="lamp" id="lampHeel">HEEL</div><div class="lamp" id="lampWater">WATER IN</div><div class="lamp" id="lampBecalmed">BECALMED</div>
+      <div class="lamp" id="lampPort">PORT GUNS</div><div class="lamp" id="lampStbd">STBD GUNS</div><div class="lamp" id="lampEnemy">ENEMY CLOSE</div>
+      <div class="lamp" id="lampSail">SAIL 80%</div>
+    </div>
+    <div id="gaugeRow">
+      <canvas class="gauge" id="gSpeed" width="96" height="96"></canvas>
+      <canvas class="gauge" id="gHeel" width="96" height="96"></canvas>
+      <canvas class="gauge" id="gLoad" width="96" height="96"></canvas>
+      <canvas class="gauge" id="gHull" width="96" height="96"></canvas>
+      <canvas class="gauge" id="gWind" width="96" height="96"></canvas>
+      <div id="sailBox">SAIL<br><input type="range" id="sailSlider" min="0" max="100" value="80"></div>
+    </div>
+  </div>
+  <div id="controls"><b>A/D</b> rudder &middot; <b>W/S</b> sails &middot; <b>Q/E</b> fire port/starboard &middot; <b>G</b> dump gold &middot; <b>C</b> buy a gun &middot; <b>B</b> bribe &middot; <b>R</b> restart</div>
+</div></div>
+<script>
+"use strict";
+/* ================= helpers ================= */
+const TAU=Math.PI*2;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const norm=a=>{while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a;};
+const dist=(x1,y1,x2,y2)=>Math.hypot(x2-x1,y2-y1);
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
+function mulberry(seed){let t=seed>>>0;return function(){t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};}
+let vrng=mulberry(1234567);          // visual rng (rain, island shapes)
+const $=id=>document.getElementById(id);
+
+/* ================= world data ================= */
+const WORLD={w:3300,h:1950};
+const START={x:260,y:1560}, PORT={x:3000,y:300,r:95};
+const POSTS=[
+  {x:1250,y:1150,name:"AMBALAU",visited:false},
+  {x:2150,y:700,name:"WAIGEO",visited:false}
+];
+const ISLANDS=[
+  {x:620,y:1050,r:120,name:"Pisang",cat:"ISLAND",seed:11},
+  {x:1050,y:620,r:95,name:"Batu Hitam",cat:"ROCK",seed:22},
+  {x:1420,y:1330,r:130,name:"Pulau Ai",cat:"ISLAND",seed:33},
+  {x:1720,y:1080,r:100,name:"Hatta",cat:"ISLAND",seed:44},
+  {x:1980,y:1500,r:110,name:"Pasir Timbul",cat:"SANDBAR",seed:55},
+  {x:2380,y:1150,r:90,name:"Karang Ular",cat:"CORAL REEF",seed:66},
+  {x:2620,y:760,r:105,name:"Batu Pecah",cat:"ROCK",seed:77},
+  {x:1480,y:420,r:85,name:"Pulau Kecil",cat:"ISLET",seed:88},
+  {x:880,y:1620,r:115,name:"Karang Dalam",cat:"CORAL REEF",seed:99},
+  {x:2250,y:290,r:80,name:"Batu Gajah",cat:"ROCK",seed:111},
+  {x:2850,y:1450,r:120,name:"Pulau Run",cat:"ISLAND",seed:122},
+  {x:420,y:480,r:90,name:"Gosong",cat:"SANDBAR",seed:133}
+];
+const GOALS=["Arrive at Banda Neira","Deliver at least 30 gold bars intact","Sink 2 ships","Call at 2 trading posts","No grounding on the reefs","Arrive before the storm"];
+const CARDS=[
+  {t:"NEW GUNS",icon:"\u2726",d:"+1 gun per side. The ship rides heavier.",cost:8,fn:()=>{P.guns=clamp(P.guns+1,0,8);}},
+  {t:"EXTRA SAILS",icon:"\u25B2",d:"+12% speed for the whole voyage.",cost:11,fn:()=>{G.speedBonus+=0.12;}},
+  {t:"PATCH & PUMP",icon:"\u271A",d:"Hull +35%, the hold pumped dry.",cost:10,fn:()=>{P.hull=clamp(P.hull+35,0,100);P.flood=0;}},
+  {t:"COPPER BOTTOM",icon:"\u25C6",d:"+10% speed. Foul water sheds off her hull.",cost:9,fn:()=>{G.speedBonus+=0.10;}},
+  {t:"DOUBLE-SHOT POWDER",icon:"\u2734",d:"Broadsides hit half again as hard.",cost:12,fn:()=>{G.dmgMul+=0.5;}},
+  {t:"EXTRA PUMPS",icon:"\u2699",d:"The pumps clear the hold twice as fast.",cost:8,fn:()=>{G.pumpMul=2;}},
+  {t:"OAK SHEATHING",icon:"\u25A6",d:"Hull +20% and the worst leaks stopped.",cost:9,fn:()=>{P.hull=clamp(P.hull+20,0,100);P.flood=clamp(P.flood-25,0,100);}},
+  {t:"SEASONED GUNNERS",icon:"\u2694",d:"Reloads run a third faster, all voyage.",cost:10,fn:()=>{G.reloadMul*=0.67;}},
+  {t:"THE LONG GLASS",icon:"\u2316",d:"Enemy sails sighted far off on the horizon.",cost:6,fn:()=>{G.sightMul=1.6;}}
+];
+/* ---- v5 world data: ports, captains, goods, commissions, feats, ranks, waters ---- */
+const PORTS=[
+  {name:"AMBON",x:430,y:430},{name:"BURU ROADS",x:900,y:1560},{name:"AMBALAU",x:1250,y:1150},
+  {name:"PULAU AI",x:1450,y:1260},{name:"HATTA",x:1750,y:1010},{name:"SERAM",x:2010,y:1430},
+  {name:"WAIGEO",x:2150,y:700},{name:"ROZENGAIN",x:2410,y:1080},{name:"PULAU RUN",x:2830,y:1380},
+  {name:"BANDA NEIRA",x:3000,y:300}
+];
+const CAPTAINS=[
+  {name:"Black Tom Renswoude",kind:"voc",ship:"Zeelandia",bounty:900},
+  {name:"Siti Rahma the Quiet",kind:"pirate",ship:"Silent Oar",bounty:550},
+  {name:"Joris van Alkmaar",kind:"voc",ship:"Alkmaar",bounty:800},
+  {name:"Old Mahesa",kind:"pirate",ship:"Grandfather's Debt",bounty:500},
+  {name:"Pieter de Vries, the Ledger",kind:"voc",ship:"Ledger of Delft",bounty:1000},
+  {name:"Ana Maria da Costa",kind:"pirate",ship:"Widow's Portion",bounty:650},
+  {name:"Heer Cornelis Speelman",kind:"voc",ship:"Speelman",bounty:1200},
+  {name:"The Raja Laut of Seram",kind:"pirate",ship:"Sea King's Due",bounty:700},
+  {name:"Willem Jansz the Younger",kind:"voc",ship:"Jonge Prins",bounty:850},
+  {name:"The Widow of Run",kind:"pirate",ship:"Mourning Veil",bounty:750}
+];
+const GOODS=[
+  {name:"NUTMEG",price:122,col:"#8a5a2b"},{name:"MACE",price:95,col:"#c96a2c"},{name:"CLOVES",price:84,col:"#5d4028"},
+  {name:"GOLD BARS",price:400,col:"#f2a93b"},{name:"SILK",price:68,col:"#7a4a8c"},{name:"PEPPER",price:55,col:"#3f5a34"},
+  {name:"SALT PORK",price:30,col:"#b08a6a"}
+];
+const RANKS=[
+  {name:"DECKHAND",at:0},{name:"RAIDER",at:2000},{name:"CORSAIR",at:5000},{name:"SEA WOLF",at:9000},
+  {name:"DREAD OF THE BANDA SEA",at:14000},{name:"SCOURGE OF THE COMPANY",at:20000},{name:"THE GOLDWAKE",at:26000}
+];
+const REGIONS=[
+  {name:"THE SPICE GROVES",ports:"4 OF 10",sells:"NUTMEG, MACE",buys:"SALT, IRON",tag:"COMPANY LAW"},
+  {name:"THE REEF TEETH",ports:"2 OF 10",sells:"CLOVES",buys:"SILK, PEPPER",tag:"REEFS AND CHANNELS"},
+  {name:"THE OUTER ROADS",ports:"2 OF 10",sells:"PEPPER",buys:"GOLD, SILK",tag:"TRADE WIND AND SWELL"},
+  {name:"THE MONSOON ROAD",ports:"1 OF 10",sells:"SALT PORK",buys:"NUTMEG",tag:"SQUALL LINES"},
+  {name:"THE COMPANY WATER",ports:"1 OF 10",sells:"POWDER, SHOT",buys:"ALL GOODS",tag:"GUN LAW"},
+  {name:"THE INNER SEA",ports:"HOME WATER",sells:"SILK",buys:"CLOVES",tag:"TIDE RACES"}
+];
+const COMMISSIONS=[
+  {t:"SINK ONE SHIP",reward:400,test:()=>G.sunk>=1},
+  {t:"CALL AT 2 PORTS OF THE BANDA SEA",reward:300,test:()=>G.portsMade>=2},
+  {t:"MAKE 3 CLEAN TURNS UNDER PRESS",reward:450,test:()=>G.cleanTurns>=3},
+  {t:"TAKE A PRIZE BY BOARDING",reward:800,test:()=>G.boardWins>=1},
+  {t:"CALL AT BOTH TRADING POSTS",reward:500,test:()=>G.postsCalled>=2},
+  {t:"SINK THREE SHIPS",reward:900,test:()=>G.sunk>=3},
+  {t:"LAND 5 TONS OF PLUNDER",reward:600,test:()=>G.cargoTons>=5},
+  {t:"RISE TO CORSAIR IN NOTORIETY",reward:500,test:()=>rankIdx()>=2},
+  {t:"SINK A CAPTAIN'S SHIP",reward:1000,test:()=>G.captainsTaken>=1},
+  {t:"MAKE 6 PORTS",reward:700,test:()=>G.portsMade>=6},
+  {t:"SAIL 12 SEA-MILES ON THE RUN",reward:550,test:()=>G.dist>=12},
+  {t:"WIN TWO BOARDING ACTIONS",reward:900,test:()=>G.boardWins>=2},
+  {t:"SINK FIVE SHIPS",reward:1200,test:()=>G.sunk>=5},
+  {t:"DELIVER THE GOLD TO BANDA NEIRA",reward:1500,test:()=>G.win}
+];
+const FEATS=[
+  {id:"blood",g:"\u2605",t:"FIRST BLOOD",test:()=>G.sunk>=1},
+  {id:"prize",g:"\u2693",t:"PRIZE CREW",test:()=>G.boardWins>=1},
+  {id:"board2",g:"\u2694",t:"BOARDING MASTER",test:()=>G.boardWins>=2},
+  {id:"sharp",g:"\u25C6",t:"SHARPSHOOTER",test:()=>G.hits>=10},
+  {id:"dead",g:"\u2316",t:"DEAD AIM",test:()=>G.longest>=320},
+  {id:"turn",g:"\u27A4",t:"CLEAN SHEETS",test:()=>G.cleanTurns>=5},
+  {id:"ports",g:"\u2691",t:"PORT MASTER",test:()=>G.portsMade>=6},
+  {id:"laden",g:"\u25A0",t:"DEEP LADEN",test:()=>G.cargoTons>=8},
+  {id:"dread",g:"\u265B",t:"CAPTAIN HUNTER",test:()=>G.captainsTaken>=2},
+  {id:"untouch",g:"\u2600",t:"UNTOUCHED",test:()=>G.sunk>=2&&P.hull>=90},
+  {id:"rail",g:"\u2726",t:"ON THE RAIL",test:()=>G.maxMult>=8},
+  {id:"gilded",g:"\u25B2",t:"GILDED WAKE",test:()=>G.sunk>=1&&P.gold>40}
+];
+function rankIdx(){let r=0;RANKS.forEach((k,i)=>{if(G.score>=k.at)r=i;});return r;}
+function plunderWorth(){let w=0;GOODS.forEach(g=>{w+=(G.cargo[g.name]||0)*g.price;});return w;}
+function takeCargo(tons){
+  for(let i=0;i<tons;i++){const pool=GOODS.filter(g2=>g2.name!=="GOLD BARS");const g=pool[Math.floor(vrng()*pool.length)];G.cargo[g.name]=(G.cargo[g.name]||0)+1;G.cargoTons++;}
+}
+const COMPASS=["NORTH","NORTH-EAST","EAST","SOUTH-EAST","SOUTH","SOUTH-WEST","WEST","NORTH-WEST"];
+const bearingOf=a=>(((a+Math.PI/2)%TAU)+TAU)%TAU;   // canvas heading -> compass bearing (0=N)
+const compassOf=a=>COMPASS[Math.round(bearingOf(a)/(Math.PI/4))%8];
+const compassShort=a=>["N","NE","E","SE","S","SW","W","NW"][Math.round(bearingOf(a)/(Math.PI/4))%8];
+
+/* ================= state ================= */
+let G,P,wind,enemies,fx,keys={},toastT=0,radioT=0,shake=0,AC=null,shotMode=false;
+let best=0; try{best=+localStorage.getItem("goldwake-best")||0;}catch(e){}
+function storeBest(){try{localStorage.setItem("goldwake-best",""+Math.round(G.best));}catch(e){}}
+function sfx(f,d,type,vol){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f*.3),t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+d);}catch(e){}}
+
+function newGame(){
+  G={t:0,storm:330,score:0,over:false,win:false,paused:false,cardsOpen:false,postIdx:-1,
+     sunk:0,grounded:0,cleanTurns:0,postsCalled:0,speedBonus:0,legScores:[0,0,0],lastTack:0,
+     spawned:0,spawnT:6,best:best,enemySeen:false,endedAt:0,hist:[],events:[],histT:0,
+     dmgMul:1,pumpMul:1,reloadMul:1,sightMul:1,cargo:{},cargoTons:0,shots:0,hits:0,longest:0,
+     boardWins:0,captainsTaken:0,commIdx:0,commDone:0,feats:{},portsMade:0,dist:0,maxMult:1,
+     boarding:null,cardSet:[0,1,2]};
+  P={x:START.x,y:START.y,h:-0.9,spd:0,sail:0.8,heel:0,hull:100,flood:0,gold:40,guns:3,
+     crew:{sails:10,guns:8,pumps:6},rl:{port:0,stbd:0},flashP:0,flashS:0,boardT:0};
+  wind={dir:0.35,spd:12,next:16};
+  enemies=[];fx=[];
+  POSTS.forEach(p=>p.visited=false);
+  PORTS.forEach(p=>p.made=false);
+  toastT=0;radioT=0;shake=0;
+}
+function loadFactor(){return (P.gold+P.guns*2*3)/60;}   // (gold + guns*3) per both sides' weight
+function leg(){return G.postsCalled>=2?3:G.postsCalled+1;}
+function windFactor(){const rel=Math.abs(norm(P.h-wind.dir));return rel<0.42?0.06:0.30+0.70*(0.5+0.5*Math.cos(rel));}
+function multNow(){const a=Math.abs(P.heel);return a<0.25?1:a<0.5?2:a<0.72?4:8;}
+function reloadTime(){return clamp(5.2*8/Math.max(1,P.crew.guns)*G.reloadMul,1.2,9);}
+function goalsState(){
+  return [G.win, P.gold>=30, G.sunk>=2, G.postsCalled>=2, G.grounded===0, G.win];
+}
+
+/* ================= combat & events ================= */
+function burst(x,y,col,n){for(let i=0;i<n;i++)fx.push({x,y,vx:(vrng()-0.5)*90,vy:(vrng()-0.5)*90,l:0.7+vrng()*0.5,col,r:2+vrng()*2.5});}
+function floatTxt(x,y,txt,col,big){fx.push({x,y,txt,col,l:1.6,vy:-26,big:!!big});}
+function toast(msg,sec){const t=$("toast");t.textContent=msg;t.style.opacity=1;toastT=sec||2.6;}
+function radio(msg){$("radioMsg").textContent=msg;radioT=9;}
+function fire(side){
+  if(P.rl[side]>0||G.over||G.cardsOpen||G.boarding)return;
+  P.rl[side]=reloadTime();G.shots++;
+  if(side==="port")P.flashP=0.14;else P.flashS=0.14;
+  sfx(140,.35,"sawtooth",.2);shake=5;
+  const base=P.h+(side==="port"?-Math.PI/2:Math.PI/2);
+  enemies.forEach(e=>{
+    const d=dist(P.x,P.y,e.x,e.y),rel=norm(Math.atan2(e.y-P.y,e.x-P.x)-base);
+    if(d<=270&&Math.abs(rel)<0.72){
+      const dm=P.guns*9*G.dmgMul*(0.7+vrng()*0.6);e.hull-=dm;G.hits++;G.longest=Math.max(G.longest,Math.round(d*1.35));burst(e.x,e.y,"#ffb070",7);
+      floatTxt(e.x,e.y-26,"-"+Math.round(dm),"#ffd9a0");
+      if(e.hull<=0&&!e.dead){e.dead=true;G.sunk++;G.events.push({t:G.t,k:"sunk"});const pts=500*multNow();G.score+=pts;
+        burst(e.x,e.y,"#fff0c0",22);floatTxt(e.x,e.y-44,"SUNK +"+pts,"#f2a93b",true);
+        P.gold+=2;takeCargo(2+Math.floor(vrng()*3));
+        if(e.captain){G.captainsTaken++;G.score+=e.bounty;floatTxt(e.x,e.y-66,"CAPTAIN TAKEN \u00B7 BOUNTY +"+e.bounty,"#ffd76a",true);radio("Down she goes, Captain! That was "+e.captain+"'s ship \u2014 the bounty is ours, and her hold is full.");}
+        else radio("Down she goes, Captain! Two bars of her gold are ours, and her hold besides.");}
+    }
+  });
+}
+const SHIPKINDS={voc:{name:"VOC Galley",hull:95,spd:92,pow:7,col:"#2b3a67",crew:48},pirate:{name:"Pirate Perahu",hull:48,spd:128,pow:4,col:"#7a2d1d",crew:32}};
+function spawnEnemy(){
+  const cap=CAPTAINS[G.spawned%CAPTAINS.length],k=SHIPKINDS[cap.kind],a=vrng()*TAU,d=620+vrng()*260;
+  enemies.push({x:clamp(P.x+Math.cos(a)*d,80,WORLD.w-80),y:clamp(P.y+Math.sin(a)*d,80,WORLD.h-80),
+    h:vrng()*TAU,hull:k.hull,max:k.hull,spd:k.spd,pow:k.pow,name:k.name,col:k.col,fireT:2.5+vrng()*2,flee:0,dead:false,sinkT:0,
+    captain:cap.name,capIdx:G.spawned%CAPTAINS.length,ship:cap.ship,bounty:cap.bounty,crew:k.crew,kind:cap.kind});
+  G.spawned++;
+  if(!G.enemySeen){G.enemySeen=true;toast("Enemy sails on the horizon!");radio("Sails on the horizon, Captain. Pirates from the south, a VOC galley ahead. Carry the gold to Banda Neira.");}
+}
+function openCards(idx){
+  G.cardsOpen=true;G.postIdx=idx;$("toast").style.opacity=0;toastT=0;
+  G.events.push({t:G.t,k:"post"});
+  $("pickBanner").textContent="Choose 1 of 3 \u00B7 leg "+(idx+1)+" complete \u00B7 every minute at the dock brings the storm closer";
+  G.cardSet=[0,1,2].map(k2=>(G.postsCalled*3+k2)%CARDS.length);
+  const box=$("cards");box.innerHTML="";
+  G.cardSet.forEach((ci,i)=>{
+    const c=CARDS[ci];
+    const d=document.createElement("div");d.className="paper card";
+    d.innerHTML="<span class='k'>"+(i+1)+"</span><div class='chead'><span class='icon'>"+c.icon+"</span><h4>"+c.t+"</h4></div><p>"+c.d+"</p><div class='cost'>\u2212"+c.cost+" SEC</div>";
+    d.onclick=()=>chooseCard(i);box.appendChild(d);
+  });
+  $("pick").style.display="flex";
+  radio("We are alongside the trading post. Choose one refit, Captain.");
+}
+function chooseCard(i){
+  if(!G.cardsOpen)return;
+  const c=CARDS[G.cardSet[i]];c.fn();G.storm=Math.max(1,G.storm-c.cost);
+  const post=POSTS[G.postIdx];post.visited=true;G.postsCalled++;
+  G.cardsOpen=false;$("pick").style.display="none";
+  toast(post.name+" \u2014 refit done");radio("Refit done, Captain. Onward \u2014 the storm will not wait.");
+}
+function endGame(win,why){
+  if(G.over)return;G.over=true;G.win=win;G.endedAt=G.t;
+  if(win){let cm;while(G.commIdx<COMMISSIONS.length&&(cm=COMMISSIONS[G.commIdx]).test()){G.score+=cm.reward;G.commDone++;G.commIdx++;}}
+  FEATS.forEach(f=>{if(!G.feats[f.id]&&f.test())G.feats[f.id]=true;});
+  const sailing=Math.round(G.score);
+  const total=win?sailing+P.gold*400+Math.round(P.hull)*8+Math.round(G.storm)*3+G.sunk*300+plunderWorth():sailing;
+  G.finalTotal=total;G.sailing=sailing;G.score=total;
+  const isBest=win&&total>G.best;
+  if(isBest){G.best=total;best=total;storeBest();}
+  showEnd(win,why,isBest,total);
+  radio(win?"BANDA NEIRA, Captain! Every bar counted. What a run.":"The run ends here, Captain. The sea keeps her gold this time.");
+}
+
+/* ================= update ================= */
+function step(dt){
+  if(G.over||G.cardsOpen||G.boarding)return;
+  G.t+=dt;G.storm-=dt;
+  if(G.storm<=0){G.storm=0;endGame(false,"storm");return;}
+  /* wind shifts */
+  wind.next-=dt;
+  if(wind.next<=0){wind.next=14+vrng()*8;wind.dir=norm(wind.dir+(vrng()-0.5)*1.9);G.events.push({t:G.t,k:"wind"});toast("THE WIND SHIFTS!");radio("The wind is veering, Captain! Trim the sails again.");}
+  /* input */
+  if(keys["a"]||keys["arrowleft"])P.h-=dt*0.85*(0.4+P.spd/140);
+  if(keys["d"]||keys["arrowright"])P.h+=dt*0.85*(0.4+P.spd/140);
+  if(keys["w"]||keys["arrowup"])P.sail=clamp(P.sail+dt*0.5,0,1);
+  if(keys["s"]||keys["arrowdown"])P.sail=clamp(P.sail-dt*0.5,0,1);
+  /* sailing physics */
+  const wf=windFactor(),load=loadFactor();
+  const crewF=0.55+0.045*P.crew.sails;
+  const target=165*wf*P.sail*crewF*(1-load*0.30)*(1-P.flood*0.004)*(1+G.speedBonus);
+  P.spd=lerp(P.spd,target,1-Math.pow(0.4,dt));
+  const heelT=clamp(P.sail*Math.sin(norm(P.h-wind.dir))*(0.5+load*0.75),-1,1);
+  P.heel=lerp(P.heel,heelT,1-Math.pow(0.25,dt));
+  P.x+=Math.cos(P.h)*P.spd*dt;P.y+=Math.sin(P.h)*P.spd*dt;
+  G.dist+=P.spd*dt/200;   /* 200 world units to the sea-mile, as the chart reads */
+  P.x=clamp(P.x,30,WORLD.w-30);P.y=clamp(P.y,30,WORLD.h-30);
+  /* clean turn: tack through the wind with way on and heel up */
+  const tack=Math.sign(Math.sin(norm(P.h-wind.dir)));
+  if(G._tack&&tack!==G._tack&&P.spd>85&&Math.abs(P.heel)>0.3&&G.t-G.lastTack>4){
+    G.lastTack=G.t;G.cleanTurns++;const pts=300*multNow();G.score+=pts;floatTxt(P.x,P.y-44,"CLEAN TURN +"+pts,"#f2a93b",true);
+  }
+  if(tack)G._tack=tack;
+  /* score accrues to the current leg */
+  const gain=P.spd*dt*0.30*multNow();G.score+=gain;G.legScores[leg()-1]+=gain;
+  /* voyage log sampling for the end-screen chart */
+  G.histT+=dt;if(G.histT>=0.25){G.histT=0;G.hist.push({spd:P.spd,heel:Math.abs(P.heel)});if(G.hist.length>1600)G.hist.shift();}
+  /* flooding & pumps */
+  if(Math.abs(P.heel)>0.72)P.flood+=(Math.abs(P.heel)-0.72)*26*dt;
+  if(Math.abs(P.heel)>0.97)P.flood+=9*dt;
+  P.flood-=P.crew.pumps*0.85*G.pumpMul*dt;
+  if(P.flood>55)P.hull-=(P.flood-55)*0.05*dt;
+  P.flood=clamp(P.flood,0,100);
+  if(P.flood>=100||P.hull<=0){endGame(false,"sunk");return;}
+  /* islands: grounding */
+  for(const is of ISLANDS){
+    if(dist(P.x,P.y,is.x,is.y)<is.r*0.92){
+      G.grounded++;G.events.push({t:G.t,k:"ground"});P.hull-=9;P.flood=clamp(P.flood+11,0,100);
+      const a=Math.atan2(P.y-is.y,P.x-is.x);P.x=is.x+Math.cos(a)*is.r*0.98;P.y=is.y+Math.sin(a)*is.r*0.98;P.spd*=0.25;
+      toast("Aground on the reef!");radio("We struck the reef, Captain! She takes water \u2014 pump, and get her off!");
+      burst(P.x,P.y,"#e8dcc0",12);break;
+    }
+  }
+  /* trading posts */
+  POSTS.forEach((p,i)=>{if(!p.visited&&dist(P.x,P.y,p.x,p.y)<72){openCards(i);}});
+  /* named ports of the Banda Sea: making a port is counted, and the chart remembers */
+  PORTS.forEach(p=>{if(!p.made&&dist(P.x,P.y,p.x,p.y)<110){p.made=true;G.portsMade++;
+    floatTxt(P.x,P.y-52,p.name+" MADE \u00B7 "+G.portsMade+" OF "+PORTS.length+" PORTS","#ffd76a",true);
+    radio(p.name+" made, Captain. "+G.portsMade+" of the ten ports know our flag now.");}});
+  /* the current letter of commission, answered in order */
+  if(G.commIdx<COMMISSIONS.length){const cm=COMMISSIONS[G.commIdx];
+    if(cm.test()){G.score+=cm.reward;G.commDone++;G.commIdx++;
+      toast("COMMISSION DONE +"+cm.reward,3.2);
+      radio("The letter is answered, Captain: "+cm.t+" \u2014 "+cm.reward+" doubloons to the ship.");}}
+  FEATS.forEach(f=>{if(!G.feats[f.id]&&f.test())G.feats[f.id]=true;});
+  G.maxMult=Math.max(G.maxMult,multNow());
+  /* arrival */
+  if(dist(P.x,P.y,PORT.x,PORT.y)<PORT.r){endGame(true);return;}
+  /* spawns */
+  G.spawnT-=dt;
+  if(G.spawnT<=0&&G.spawned<8){spawnEnemy();G.spawnT=34+vrng()*14;}
+  /* reloads & flashes */
+  P.rl.port=Math.max(0,P.rl.port-dt);P.rl.stbd=Math.max(0,P.rl.stbd-dt);
+  P.flashP=Math.max(0,P.flashP-dt);P.flashS=Math.max(0,P.flashS-dt);
+  /* enemies */
+  let close=false;
+  for(const e of enemies){
+    if(e.dead){e.sinkT+=dt;continue;}
+    const d=dist(P.x,P.y,e.x,e.y);
+    if(d<520)close=true;
+    let want;
+    if(e.flee>0){e.flee-=dt;want=Math.atan2(e.y-P.y,e.x-P.x);}
+    else if(d>215)want=Math.atan2(P.y-e.y,P.x-e.x);
+    else if(d<130)want=Math.atan2(e.y-P.y,e.x-P.x);
+    else want=Math.atan2(P.y-e.y,P.x-e.x)+Math.PI/2;
+    e.h+=clamp(norm(want-e.h),-dt*0.9,dt*0.9);
+    const es=e.spd*(e.flee>0?1.25:1);
+    e.x+=Math.cos(e.h)*es*dt;e.y+=Math.sin(e.h)*es*dt;
+    e.x=clamp(e.x,30,WORLD.w-30);e.y=clamp(e.y,30,WORLD.h-30);
+    e.fireT-=dt;
+    if(e.flee<=0&&d<300&&e.fireT<=0){
+      e.fireT=3.6+vrng()*1.4;
+      if(vrng()<0.72){const dm=e.pow*(0.7+vrng()*0.7);P.hull-=dm;P.flood=clamp(P.flood+dm*0.5,0,100);
+        burst(P.x,P.y,"#ffb070",6);sfx(90,.3,"square",.18);shake=8;
+        floatTxt(P.x,P.y-26,"\u2212"+Math.round(dm),"#ef8a62");}
+      else floatTxt(e.x,e.y-26,"MISS","#cfd6c8");
+    }
+    if(e.flee<=0&&d<74){P.boardT+=dt;if(P.boardT>0.8){P.boardT=0;startBoarding(e);return;}}
+    else P.boardT=Math.max(0,P.boardT-dt);
+  }
+  enemies=enemies.filter(e=>!e.dead||e.sinkT<2.2);
+  G.enemyClose=close;
+  /* fx */
+  for(const f of fx){f.l-=dt;if(f.vx){f.x+=f.vx*dt;f.y+=f.vy*dt;}if(f.txt)f.y+=f.vy*dt;}
+  fx=fx.filter(f=>f.l>0);
+  shake=Math.max(0,shake-dt*20);
+  toastT-=dt;if(toastT<0)$("toast").style.opacity=0;
+  radioT-=dt;
+}
+</script>
+<script>
+/* ================= rendering ================= */
+const sea=$("sea"),sx=sea.getContext("2d");
+const hor=$("horizon"),hx=hor.getContext("2d");
+const mm=$("minimap"),mx=mm.getContext("2d");
+const SW=772,SH=452,SCALE=0.55;
+let GWK=1;   // canvas backing-store supersample factor (fit scale x devicePixelRatio), set by fit(); 1 at the 1280x800 dossier size
+const islandShape=is=>{const r=mulberry(is.seed*7919),pts=[];const n=11;for(let i=0;i<n;i++){const a=i/n*TAU,rr=is.r*(0.78+r()*0.4);pts.push([Math.cos(a)*rr,Math.sin(a)*rr*0.82]);}return pts;};
+const ISHAPES=ISLANDS.map(islandShape);
+
+function drawShipShape(c,x,y,h,len,col,sailCol,detail){
+  c.save();c.translate(x,y);c.rotate(h);
+  c.fillStyle="rgba(255,255,255,.28)";
+  c.beginPath();c.ellipse(-len*0.85,0,len*0.55,len*0.20,0,0,TAU);c.fill();
+  c.fillStyle=col;c.strokeStyle="#17121c";c.lineWidth=1.6;
+  c.beginPath();c.moveTo(len*0.62,0);c.quadraticCurveTo(len*0.25,-len*0.20,-len*0.42,-len*0.17);
+  c.lineTo(-len*0.55,0);c.lineTo(-len*0.42,len*0.17);c.quadraticCurveTo(len*0.25,len*0.20,len*0.62,0);c.fill();c.stroke();
+  c.strokeStyle="#3a2415";c.lineWidth=2;c.beginPath();c.moveTo(-len*0.38,0);c.lineTo(len*0.45,0);c.stroke();
+  if(detail){c.fillStyle="#5a3a1e";c.fillRect(-len*0.52,-len*0.10,len*0.16,len*0.20);c.fillStyle="#f2a93b";c.fillRect(-len*0.50,-len*0.03,3,3);}
+  c.fillStyle=sailCol;c.strokeStyle="#17121c";c.lineWidth=1.2;
+  c.beginPath();c.moveTo(len*0.05,-len*0.05);c.lineTo(len*0.05,-len*0.52);c.lineTo(len*0.34,-len*0.05);c.closePath();c.fill();c.stroke();
+  c.beginPath();c.moveTo(-len*0.12,len*0.05);c.lineTo(-len*0.12,len*0.44);c.lineTo(len*0.10,len*0.05);c.closePath();c.fill();c.stroke();
+  c.restore();
+}
+function drawIsland(c,px,py,is,pts,sc,sink){
+  c.save();c.translate(px,py);
+  const blob=(grow,fill)=>{c.beginPath();pts.forEach((p,i)=>{const x=p[0]*sc*grow,y=p[1]*sc*grow;i?c.lineTo(x,y):c.moveTo(x,y);});c.closePath();c.fillStyle=fill;c.fill();};
+  blob(1.10,"#e8d194");                       // sand rim
+  blob(1.0,"#8fae4e");                        // green interior
+  blob(0.66,"#74963c");
+  c.strokeStyle="rgba(23,18,28,.55)";c.lineWidth=1.5;
+  c.beginPath();pts.forEach((p,i)=>{i?c.lineTo(p[0]*sc*1.10,p[1]*sc*1.10):c.moveTo(p[0]*sc*1.10,p[1]*sc*1.10);});c.closePath();c.stroke();
+  const r=mulberry(is.seed*31+7);
+  c.fillStyle="rgba(60,90,30,.35)";
+  for(let i=0;i<7;i++){const a=r()*TAU,d=r()*is.r*0.55*sc;c.beginPath();c.arc(Math.cos(a)*d,Math.sin(a)*d*0.8,(5+r()*8)*sc+2,0,TAU);c.fill();}
+  if(is.r>=100){ // palm trees
+    for(let i=0;i<4;i++){const a=r()*TAU,d=(0.25+r()*0.4)*is.r*sc;const tx=Math.cos(a)*d,ty=Math.sin(a)*d*0.8;
+      c.strokeStyle="#5a4020";c.lineWidth=2;c.beginPath();c.moveTo(tx,ty);c.quadraticCurveTo(tx+2,ty-6*sc-3,tx+4,ty-11*sc-4);c.stroke();
+      c.strokeStyle="#3f7a2e";c.lineWidth=1.8;
+      for(let k=0;k<5;k++){const fa=-Math.PI/2+(k-2)*0.55;c.beginPath();c.moveTo(tx+4,ty-11*sc-4);c.quadraticCurveTo(tx+4+Math.cos(fa)*8,ty-11*sc-4+Math.sin(fa)*6-3,tx+4+Math.cos(fa)*13,ty-11*sc-4+Math.sin(fa)*9+2);c.stroke();}}
+  }
+  c.restore();
+  // poster name BELOW the island, category under the name (screen space), clamped inside the sea;
+  // the text itself is queued and drawn by drawIslandLabels once every island is placed,
+  // so labels of neighbouring islands are shifted apart instead of overprinting each other.
+  const nameF=Math.max(13,is.r*sc*0.34), catF=Math.max(9,is.r*sc*0.17);
+  let ny=py+is.r*sc*0.98+nameF, cy2=ny+catF+6;
+  if(cy2>SH-6){const sh2=cy2-(SH-6); ny-=sh2; cy2-=sh2;}
+  c.font="400 "+nameF+"px 'Alfa Slab One',serif";
+  const nwD=c.measureText(is.name).width;
+  c.font="800 "+catF+"px 'Barlow Condensed',sans-serif";
+  const cwD=c.measureText(is.cat).width;
+  const hwD=Math.max(nwD,cwD)/2, cxD=clamp(px,hwD+6,SW-hwD-6);
+  sink.push({name:is.name,cat:is.cat,nameF,catF,hw:hwD,x:cxD,ny,cy2,topEdge:py-is.r*sc*0.95});
+}
+function drawIslandLabels(list,seed){
+  list.sort((a,b)=>a.ny-b.ny||a.x-b.x);
+  const placed=seed?[seed]:[];   // seed: the BANDA NEIRA port label, an obstacle island labels must avoid
+  for(const L of list){
+    let top=L.ny-L.nameF, bot=L.cy2+2;
+    if(top<8){const shift=8-top; L.ny+=shift; L.cy2+=shift; top+=shift; bot+=shift;}
+    for(const p of placed){
+      if(L.x-L.hw<p.x+p.hw&&L.x+L.hw>p.x-p.hw&&top<p.bot&&bot>p.top){
+        const shift=p.bot-top+3; L.ny+=shift; L.cy2+=shift; top+=shift; bot+=shift;
+      }
+    }
+    if(bot>SH-6){ // no room left below: stack the label above its island instead, but never past the sea bottom
+      const target=Math.min(L.topEdge-4,SH-6), shift=bot-target;
+      L.ny-=shift; L.cy2-=shift; top-=shift; bot-=shift;
+    }
+    for(const p of placed){ // still colliding (e.g. two labels pinned to the sea bottom): slide sideways apart
+      if(L.x-L.hw<p.x+p.hw&&L.x+L.hw>p.x-p.hw&&top<p.bot&&bot>p.top){
+        const left=p.x-p.hw-L.hw-4, right=p.x+p.hw+L.hw+4;
+        L.x=(L.x<=p.x)?(left>=L.hw+4?left:right):(right<=SW-L.hw-4?right:left);
+        L.x=clamp(L.x,L.hw+4,SW-L.hw-4);
+      }
+    }
+    placed.push({x:L.x,hw:L.hw,top,bot});
+    sx.textAlign="center";
+    sx.font="400 "+L.nameF+"px 'Alfa Slab One',serif";
+    sx.lineWidth=4;sx.strokeStyle="#17121c";sx.strokeText(L.name,L.x,L.ny);sx.fillStyle="#fff6dc";sx.fillText(L.name,L.x,L.ny);
+    sx.font="800 "+L.catF+"px 'Barlow Condensed',sans-serif";
+    sx.lineWidth=3;sx.strokeText(L.cat,L.x,L.cy2);sx.fillStyle="#f2a93b";sx.fillText(L.cat,L.x,L.cy2);
+    sx.textAlign="left";
+  }
+}
+function drawSea(){
+  sx.setTransform(GWK,0,0,GWK,0,0);
+  const camX=clamp(P.x-SW/SCALE/2,0,Math.max(0,WORLD.w-SW/SCALE));
+  const camY=clamp(P.y-SH/SCALE/2,0,Math.max(0,WORLD.h-SH/SCALE));
+  const ox=-camX*SCALE+(shotMode?0:(vrng()-0.5)*shake), oy=-camY*SCALE+(shotMode?0:(vrng()-0.5)*shake);
+  const W2S=(x,y)=>[x*SCALE+ox,y*SCALE+oy];
+  const grd=sx.createLinearGradient(0,0,0,SH);grd.addColorStop(0,"#1b9089");grd.addColorStop(1,"#0e5a61");
+  sx.fillStyle=grd;sx.fillRect(0,0,SW,SH);
+  sx.save();sx.translate(ox,oy);sx.scale(SCALE,SCALE);
+  /* coordinate grid */
+  sx.strokeStyle="rgba(255,255,255,.10)";sx.lineWidth=1.4;
+  for(let gx=0;gx<=3300;gx+=495){sx.beginPath();sx.moveTo(gx,0);sx.lineTo(gx,1950);sx.stroke();}
+  for(let gy=0;gy<=1950;gy+=495){sx.beginPath();sx.moveTo(0,gy);sx.lineTo(3300,gy);sx.stroke();}
+  /* dashed route */
+  sx.strokeStyle="#f2c14e";sx.lineWidth=3;sx.setLineDash([14,12]);
+  sx.beginPath();sx.moveTo(START.x,START.y);sx.lineTo(POSTS[0].x,POSTS[0].y);sx.lineTo(POSTS[1].x,POSTS[1].y);sx.lineTo(PORT.x,PORT.y);sx.stroke();sx.setLineDash([]);
+  /* rain speckle texture */
+  sx.fillStyle="rgba(255,255,255,.16)";
+  const rx0=camX-60,ry0=camY-60;
+  for(let i=0;i<240;i++){const rx=rx0+vrng()*(SW/SCALE+120),ry=ry0+vrng()*(SH/SCALE+120);sx.fillRect(rx,ry,15,2.2);}
+  sx.strokeStyle="rgba(255,255,255,.13)";sx.lineWidth=2;
+  for(let i=0;i<46;i++){const rx=rx0+vrng()*(SW/SCALE+120),ry=ry0+vrng()*(SH/SCALE+120);sx.beginPath();sx.moveTo(rx,ry);sx.quadraticCurveTo(rx+16,ry-7,rx+34,ry);sx.stroke();}
+  sx.restore();
+  /* faded coordinate labels, pinned to the view edges */
+  sx.fillStyle="rgba(255,246,220,.40)";sx.font="600 13.5px 'Barlow Condensed',sans-serif";
+  for(let gx=0;gx<=3300;gx+=495){const lx=gx*SCALE+ox;if(lx>-50&&lx<SW)sx.fillText((129.35+gx/3300*0.9).toFixed(2)+"\u00B0E",lx+6,SH-8);}
+  for(let gy=0;gy<=1950;gy+=495){const ly=gy*SCALE+oy;if(ly>12&&ly<SH)sx.fillText((4.30+gy/1950*0.5).toFixed(2)+"\u00B0S",8,ly-6);}
+  /* islands */
+  const islandLabels=[];let portLbl=null;
+  ISLANDS.forEach((is,i)=>{const [px,py]=W2S(is.x,is.y);if(px<-220||px>SW+220||py<-220||py>SH+220)return;drawIsland(sx,px,py,is,ISHAPES[i],SCALE,islandLabels);});
+  /* destination port */
+  {const [px,py]=W2S(PORT.x,PORT.y);
+   sx.save();sx.translate(px,py);sx.fillStyle="#e8d194";sx.beginPath();sx.arc(0,0,PORT.r*SCALE,0,TAU);sx.fill();
+   sx.fillStyle="#8fae4e";sx.beginPath();sx.arc(0,0,PORT.r*SCALE*0.8,0,TAU);sx.fill();
+   sx.fillStyle="#17121c";sx.fillRect(-3,-34,5,30);sx.fillStyle="#d4452b";sx.beginPath();sx.moveTo(2,-34);sx.lineTo(22,-29);sx.lineTo(2,-24);sx.closePath();sx.fill();
+   sx.restore();
+   sx.textAlign="center";sx.font="400 15px 'Alfa Slab One',serif";sx.lineWidth=4;sx.strokeStyle="#17121c";
+   const pw2=sx.measureText("BANDA NEIRA").width/2, pcx=clamp(px,pw2+6,SW-pw2-6), pby=Math.max(16,py-PORT.r*SCALE-8);
+   sx.strokeText("BANDA NEIRA",pcx,pby);sx.fillStyle="#f2a93b";sx.fillText("BANDA NEIRA",pcx,pby);sx.textAlign="left";portLbl={x:pcx,hw:pw2,top:pby-13,bot:pby+2};}
+  drawIslandLabels(islandLabels,portLbl);
+  /* trading posts */
+  POSTS.forEach(p=>{if(p.visited)return;const [px,py]=W2S(p.x,p.y);
+    sx.fillStyle="#2e8b57";sx.strokeStyle="#17121c";sx.lineWidth=2.5;
+    sx.beginPath();sx.arc(px,py,11,0,TAU);sx.fill();sx.stroke();
+    sx.fillStyle="rgba(255,255,255,.75)";sx.beginPath();sx.arc(px-3,py-3,3.4,0,TAU);sx.fill();
+    sx.textAlign="center";sx.lineWidth=4;sx.strokeStyle="#17121c";
+    sx.font="400 14.5px 'Alfa Slab One',serif";
+    const nw2=sx.measureText(p.name).width/2, ncx=clamp(px,nw2+6,SW-nw2-6), nby=Math.max(16,py-20);
+    sx.strokeText(p.name,ncx,nby);sx.fillStyle="#fff6dc";sx.fillText(p.name,ncx,nby);
+    sx.font="800 11.5px 'Barlow Condensed',sans-serif";
+    const cw2=sx.measureText("TRADING POST").width/2, ccx=clamp(px,cw2+6,SW-cw2-6), cby=Math.min(SH-6,py+27);
+    sx.strokeText("TRADING POST",ccx,cby);sx.fillStyle="#f2a93b";sx.fillText("TRADING POST",ccx,cby);sx.textAlign="left";});
+  /* named ports: gold anchorages on the sea itself */
+  PORTS.forEach(p=>{
+    if(Math.abs(p.x-PORT.x)<90&&Math.abs(p.y-PORT.y)<90)return;
+    if(POSTS.some(q=>Math.abs(q.x-p.x)<90&&Math.abs(q.y-p.y)<90))return;
+    const [px,py]=W2S(p.x,p.y);if(px<-90||px>SW+90||py<-90||py>SH+90)return;
+    sx.fillStyle=p.made?"#f2a93b":"rgba(242,169,59,.75)";sx.strokeStyle="#17121c";sx.lineWidth=2;
+    sx.beginPath();sx.arc(px,py,7,0,TAU);sx.fill();sx.stroke();
+    sx.fillStyle="#17121c";sx.font="800 10px 'Barlow Condensed',sans-serif";sx.textAlign="center";sx.fillText("\u2693",px,py+3.5);
+    sx.font="800 11.5px 'Barlow Condensed',sans-serif";sx.lineWidth=3;sx.strokeStyle="#17121c";
+    sx.strokeText(p.name,px,py-13);sx.fillStyle="#fff6dc";sx.fillText(p.name,px,py-13);sx.textAlign="left";});
+  /* broadside arcs */
+  const arcLabels=[];
+  const [ppx,ppy]=W2S(P.x,P.y);
+  [["port",-Math.PI/2,P.rl.port,P.flashP],["stbd",Math.PI/2,P.rl.stbd,P.flashS]].forEach(([nm,off,rl,fl])=>{
+    const base=P.h+off,ready=rl<=0;
+    sx.beginPath();sx.moveTo(ppx,ppy);sx.arc(ppx,ppy,270*SCALE,base-0.72,base+0.72);sx.closePath();
+    sx.fillStyle=fl>0?"rgba(255,190,90,.5)":"rgba(240,228,196,.16)";sx.fill();
+    sx.strokeStyle="rgba(255,246,220,.75)";sx.lineWidth=1.6;sx.setLineDash([7,6]);sx.stroke();sx.setLineDash([]);
+    sx.beginPath();sx.arc(ppx,ppy,190*SCALE,base-0.72,base+0.72);sx.strokeStyle="rgba(255,246,220,.30)";sx.stroke();
+    const lx=ppx+Math.cos(base)*205*SCALE,ly=ppy+Math.sin(base)*205*SCALE;
+    const label=(nm==="port"?"PORT BROADSIDE":"STARBOARD BROADSIDE")+(ready?" \u00B7 READY":fl>0?" \u00B7 FIRE!":" \u00B7 LOADING");
+    arcLabels.push({x:lx,y:ly,txt:label,ready});   // drawn last in drawSea: on a dark plate, clamped inside the sea
+    if(fl>0){for(let i=0;i<7;i++){const a=base+(vrng()-0.5)*1.1,d=(120+vrng()*130)*SCALE;
+      sx.fillStyle="rgba(255,240,210,.85)";sx.beginPath();sx.arc(ppx+Math.cos(a)*d,ppy+Math.sin(a)*d,3+vrng()*5,0,TAU);sx.fill();}}
+  });
+  /* enemies */
+  for(const e of enemies){
+    const [ex,ey]=W2S(e.x,e.y);if(ex<-80||ex>SW+80||ey<-80||ey>SH+80)continue;
+    if(e.dead){sx.save();sx.globalAlpha=Math.max(0,1-e.sinkT/2.2);drawShipShape(sx,ex,ey,e.h+0.7,34,"#3a3f4a","#9aa0a8",false);sx.restore();continue;}
+    drawShipShape(sx,ex,ey,e.h,36,e.col,"#e8dcc0",true);
+    sx.textAlign="center";sx.font="800 13.5px 'Barlow Condensed',sans-serif";
+    sx.lineWidth=3.5;sx.strokeStyle="#17121c";sx.strokeText(e.name,ex,ey-30);sx.fillStyle="#fff6dc";sx.fillText(e.name,ex,ey-30);
+    sx.fillStyle="#17121c";sx.fillRect(ex-20,ey-26,40,5);
+    sx.fillStyle="#d4452b";sx.fillRect(ex-19,ey-25,38*clamp(e.hull/e.max,0,1),3);
+    sx.textAlign="left";
+  }
+  /* wake + player */
+  sx.fillStyle="rgba(220,245,245,.35)";
+  for(let i=1;i<=6;i++){const bx=P.x-Math.cos(P.h)*i*15,by=P.y-Math.sin(P.h)*i*15;const [wx,wy]=W2S(bx,by);
+    sx.beginPath();sx.arc(wx,wy,(3+i*2.1)*(0.4+P.spd/160),0,TAU);sx.fill();}
+  drawShipShape(sx,ppx,ppy,P.h,40,"#7a4520","#f5eeda",true);
+  /* fx */
+  for(const f of fx){const [fxp,fyp]=W2S(f.x,f.y);
+    if(f.txt){sx.font=f.big?"400 19px 'Alfa Slab One',serif":"800 16px 'Barlow Condensed',sans-serif";sx.textAlign="center";sx.globalAlpha=clamp(f.l,0,1);
+      sx.lineWidth=4.5;sx.strokeStyle="#17121c";sx.strokeText(f.txt,fxp,fyp);sx.fillStyle=f.col;sx.fillText(f.txt,fxp,fyp);sx.globalAlpha=1;sx.textAlign="left";}
+    else{sx.globalAlpha=clamp(f.l,0,1);sx.fillStyle=f.col;sx.beginPath();sx.arc(fxp,fyp,f.r,0,TAU);sx.fill();sx.globalAlpha=1;}}
+  /* broadside labels LAST (above fans, ships and fx): dark plate behind, clamped inside the sea rect */
+  for(const L of arcLabels){
+    sx.font="800 14.5px 'Barlow Condensed',sans-serif";sx.textAlign="center";
+    const w=sx.measureText(L.txt).width+16;
+    const cx=clamp(L.x,w/2+6,SW-w/2-6), cy=clamp(L.y,17,SH-9);
+    sx.fillStyle="rgba(21,16,26,.85)";sx.fillRect(cx-w/2,cy-15,w,21);
+    sx.strokeStyle="rgba(255,246,220,.55)";sx.lineWidth=1;sx.strokeRect(cx-w/2,cy-15,w,21);
+    sx.lineWidth=3.5;sx.strokeStyle="#17121c";sx.strokeText(L.txt,cx,cy);
+    sx.fillStyle=L.ready?"#fff6dc":"#f2a93b";sx.fillText(L.txt,cx,cy);sx.textAlign="left";
+  }
+}
+function drawHorizon(){
+  const W=766,H=106;hx.setTransform(GWK,0,0,GWK,0,0);hx.clearRect(0,0,W,H);
+  const sky=hx.createLinearGradient(0,14,0,86);
+  sky.addColorStop(0,"#3a2b52");sky.addColorStop(0.45,"#c95d63");sky.addColorStop(0.75,"#ef9455");sky.addColorStop(1,"#f7b733");
+  hx.fillStyle=sky;hx.fillRect(0,14,W,72);
+  hx.fillStyle="#0f5f63";hx.fillRect(0,84,W,22);
+  hx.fillStyle="rgba(255,255,255,.25)";for(let i=0;i<5;i++)hx.fillRect(W/2-26+i*2,90+i*3.4,44,1.6);
+  const bearX=b=>{const rel=norm(b-P.h);return Math.abs(rel)>0.95?null:W/2+rel/0.95*(W/2);};
+  /* island silhouettes */
+  hx.fillStyle="#274b47";
+  ISLANDS.forEach((is,i)=>{const b=Math.atan2(is.y-P.y,is.x-P.x),x=bearX(b);if(x===null)return;
+    const w=is.r*0.9,hgt=16+is.r*0.16;hx.beginPath();hx.moveTo(x-w,86);hx.quadraticCurveTo(x,86-hgt*2,x+w,86);hx.closePath();hx.fill();});
+  /* sun glow toward destination */
+  {const b=Math.atan2(PORT.y-P.y,PORT.x-P.x),x=bearX(b);
+   if(x!==null){const g=hx.createRadialGradient(x,80,2,x,80,60);g.addColorStop(0,"rgba(255,220,130,.85)");g.addColorStop(1,"rgba(255,220,130,0)");hx.fillStyle=g;hx.fillRect(x-60,20,120,66);
+    hx.fillStyle="#17121c";hx.fillRect(x-2,52,3.4,30);hx.fillStyle="#f2a93b";hx.beginPath();hx.moveTo(x+1.4,52);hx.lineTo(x+17,56);hx.lineTo(x+1.4,60);hx.closePath();hx.fill();
+    hx.font="800 11.5px 'Barlow Condensed',sans-serif";hx.textAlign="center";hx.fillStyle="#f2a93b";
+    const dw=hx.measureText("BANDA NEIRA").width/2;hx.fillText("BANDA NEIRA",clamp(x,dw+4,W-dw-4),48);hx.textAlign="left";}}
+  /* big dark sailing-ship silhouette */
+  {const b=P.h+0.52,x=bearX(b);
+   if(x!==null){hx.fillStyle="#1d1428";hx.beginPath();hx.moveTo(x-34,86);hx.lineTo(x+34,86);hx.lineTo(x+24,79);hx.lineTo(x-24,79);hx.closePath();hx.fill();
+    hx.fillRect(x-13,44,2.6,36);hx.fillRect(x+9,50,2.6,30);
+    hx.beginPath();hx.moveTo(x-11.7,44);hx.lineTo(x-11.7,76);hx.lineTo(x+8,76);hx.closePath();hx.fill();
+    hx.beginPath();hx.moveTo(x+10.3,50);hx.lineTo(x+10.3,76);hx.lineTo(x+26,76);hx.closePath();hx.fill();}}
+  /* enemy contacts */
+  const placed=[];const labelSlots=[62,75];   // label baselines: below the bearing box (ends y=40), above the sea line (y=84)
+  for(const e of enemies){
+    if(e.dead)continue;
+    const d=dist(P.x,P.y,e.x,e.y);if(d>=1500*G.sightMul)continue;
+    const b=Math.atan2(e.y-P.y,e.x-P.x),x=bearX(b);if(x===null)continue;
+    const sc=clamp(1.5-d/1500,0.35,1.35);
+    hx.fillStyle="#241a30";hx.beginPath();hx.moveTo(x-16*sc,86);hx.lineTo(x+16*sc,86);hx.lineTo(x+11*sc,86-6*sc);hx.lineTo(x-11*sc,86-6*sc);hx.closePath();hx.fill();
+    hx.fillRect(x-1,86-26*sc,1.8,20*sc);
+    hx.beginPath();hx.moveTo(x,86-26*sc);hx.lineTo(x,86-8*sc);hx.lineTo(x+11*sc,86-8*sc);hx.closePath();hx.fill();
+    if(d<1000*G.sightMul){
+      hx.font="800 12px 'Barlow Condensed',sans-serif";hx.textAlign="center";hx.lineWidth=3;hx.strokeStyle="#17121c";
+      const tt=e.name+" \u00B7 "+(d/200).toFixed(1)+" NM";
+      const hw=hx.measureText(tt).width/2, cx=clamp(x,hw+4,W-hw-4);
+      let ty=labelSlots[labelSlots.length-1];
+      for(const s of labelSlots){if(!placed.some(p=>p.y===s&&cx-hw<p.x1&&cx+hw>p.x0)){ty=s;break;}}
+      placed.push({x0:cx-hw,x1:cx+hw,y:ty});
+      hx.strokeText(tt,cx,ty);hx.fillStyle="#fff6dc";hx.fillText(tt,cx,ty);hx.textAlign="left";}
+  }
+  /* compass tape */
+  hx.fillStyle="#17121c";hx.fillRect(0,0,W,15);
+  hx.fillStyle="#cfc4a4";hx.font="800 10px 'Barlow Condensed',sans-serif";hx.textAlign="center";
+  for(let k=-6;k<=6;k++){const deg=((Math.round(bearingOf(P.h)*180/Math.PI)+k*15)%360+360)%360;const x=W/2+k*(W/13);
+    hx.fillRect(x,9,1.6,5);hx.fillText(""+deg,x,8.5);}
+  hx.fillStyle="#f2a93b";hx.beginPath();hx.moveTo(W/2-5,15);hx.lineTo(W/2+5,15);hx.lineTo(W/2,21);hx.closePath();hx.fill();
+  const hd=bearingOf(P.h)*180/Math.PI;
+  hx.fillStyle="#17121c";hx.strokeStyle="#f2a93b";hx.lineWidth=2;
+  const bw=104;hx.fillRect(W/2-bw/2,17,bw,23);hx.strokeRect(W/2-bw/2,17,bw,23);
+  hx.fillStyle="#fff6dc";hx.font="400 19px 'Alfa Slab One',serif";hx.textAlign="center";
+  hx.fillText(Math.round(hd)+"\u00B0 "+compassShort(P.h),W/2,35.5);hx.textAlign="left";
+  hx.font="800 11.5px 'Barlow Condensed',sans-serif";hx.fillStyle="#f2a93b";hx.textAlign="center";
+  hx.fillText("HORIZON \u00B7 BOW",W/2,102);hx.textAlign="left";
+}
+function drawMinimap(){
+  const S=190,C=S/2,R=C-4,sc=R/1750;
+  mx.setTransform(GWK,0,0,GWK,0,0);mx.clearRect(0,0,S,S);
+  mx.save();mx.beginPath();mx.arc(C,C,R,0,TAU);mx.clip();
+  mx.fillStyle="#14655f";mx.fillRect(0,0,S,S);
+  mx.translate(C,C);mx.rotate(-P.h-Math.PI/2);mx.translate(-P.x*sc,-P.y*sc);
+  mx.strokeStyle="rgba(255,246,220,.5)";mx.lineWidth=1.4;mx.setLineDash([5,5]);
+  mx.beginPath();mx.moveTo(START.x*sc,START.y*sc);mx.lineTo(POSTS[0].x*sc,POSTS[0].y*sc);mx.lineTo(POSTS[1].x*sc,POSTS[1].y*sc);mx.lineTo(PORT.x*sc,PORT.y*sc);mx.stroke();mx.setLineDash([]);
+  ISLANDS.forEach((is,i)=>{mx.fillStyle="#7ba24a";mx.beginPath();
+    ISHAPES[i].forEach((p,k)=>{const x=(is.x+p[0])*sc,y=(is.y+p[1])*sc;k?mx.lineTo(x,y):mx.moveTo(x,y);});mx.closePath();mx.fill();});
+  mx.fillStyle="#f2a93b";mx.beginPath();mx.arc(PORT.x*sc,PORT.y*sc,4.5,0,TAU);mx.fill();
+  POSTS.forEach(p=>{if(p.visited)return;mx.fillStyle="#ffd76a";mx.beginPath();mx.arc(p.x*sc,p.y*sc,3.4,0,TAU);mx.fill();});
+  PORTS.forEach(p=>{mx.fillStyle=p.made?"#ffffff":"rgba(255,215,106,.65)";mx.beginPath();mx.arc(p.x*sc,p.y*sc,2.1,0,TAU);mx.fill();});
+  enemies.forEach(e=>{if(e.dead)return;mx.fillStyle="#e5482e";mx.beginPath();mx.arc(e.x*sc,e.y*sc,3.2,0,TAU);mx.fill();});
+  mx.restore();
+  mx.strokeStyle="rgba(255,246,220,.28)";mx.lineWidth=1;
+  [0.38,0.68,0.97].forEach(f=>{mx.beginPath();mx.arc(C,C,R*f,0,TAU);mx.stroke();});
+  mx.fillStyle="#fff";mx.save();mx.translate(C,C);mx.beginPath();mx.moveTo(0,-8);mx.lineTo(5,6);mx.lineTo(-5,6);mx.closePath();mx.fill();mx.restore();
+  mx.strokeStyle="#17121c";mx.lineWidth=3;mx.beginPath();mx.arc(C,C,R,0,TAU);mx.stroke();
+  mx.fillStyle="#f2a93b";mx.font="800 13px 'Barlow Condensed',sans-serif";mx.textAlign="center";mx.fillText("N",C,14);mx.textAlign="left";
+}
+function drawGauge(id,val,min,max,unit,label,word){
+  const c=$(id).getContext("2d");c.setTransform(GWK,0,0,GWK,0,0);c.clearRect(0,0,96,96);
+  c.fillStyle="#15101a";c.beginPath();c.arc(48,48,45,0,TAU);c.fill();
+  c.lineWidth=3.5;c.strokeStyle="#f2a93b";c.beginPath();c.arc(48,48,44,0,TAU);c.stroke();
+  const a0=Math.PI*0.75,a1=Math.PI*2.25;
+  c.lineWidth=6;
+  c.strokeStyle="#2e8b57";c.beginPath();c.arc(48,48,37,a0,a0+(a1-a0)*0.4);c.stroke();
+  c.strokeStyle="#f2a93b";c.beginPath();c.arc(48,48,37,a0+(a1-a0)*0.4,a0+(a1-a0)*0.72);c.stroke();
+  c.strokeStyle="#d4452b";c.beginPath();c.arc(48,48,37,a0+(a1-a0)*0.72,a1);c.stroke();
+  c.strokeStyle="#e8dcc0";c.lineWidth=1.6;
+  for(let i=0;i<=10;i++){const a=a0+(a1-a0)*i/10;c.beginPath();c.moveTo(48+Math.cos(a)*31,48+Math.sin(a)*31);c.lineTo(48+Math.cos(a)*27,48+Math.sin(a)*27);c.stroke();}
+  const f=clamp((val-min)/(max-min),0,1),a=a0+(a1-a0)*f;
+  c.strokeStyle="#ffd76a";c.lineWidth=3;c.beginPath();c.moveTo(48,48);c.lineTo(48+Math.cos(a)*29,48+Math.sin(a)*29);c.stroke();
+  c.fillStyle="#d4452b";c.beginPath();c.arc(48,48,4,0,TAU);c.fill();
+  c.textAlign="center";
+  if(word){c.fillStyle="#fff6dc";c.font="400 12.5px 'Alfa Slab One',serif";c.fillText(word,48,56);}
+  else{c.fillStyle="#fff6dc";c.font="400 16px 'Alfa Slab One',serif";c.fillText(unit==="°"?val+"°":unit?val+" "+unit:val,48,60);}
+  c.fillStyle="#f2a93b";c.font="800 10.5px 'Barlow Condensed',sans-serif";c.fillText(label,48,86);
+  c.textAlign="left";
+}
+function drawWindGauge(){
+  const c=$("gWind").getContext("2d");c.setTransform(GWK,0,0,GWK,0,0);c.clearRect(0,0,96,96);
+  c.fillStyle="#15101a";c.beginPath();c.arc(48,48,45,0,TAU);c.fill();
+  c.lineWidth=3.5;c.strokeStyle="#f2a93b";c.beginPath();c.arc(48,48,44,0,TAU);c.stroke();
+  const rel=norm(wind.dir-P.h);
+  c.fillStyle="rgba(212,69,43,.5)";c.beginPath();c.moveTo(48,48);c.arc(48,48,36,rel-0.5-Math.PI/2,rel+0.5-Math.PI/2);c.closePath();c.fill();
+  c.strokeStyle="#7ec8e3";c.lineWidth=3;c.beginPath();c.moveTo(48,48);c.lineTo(48+Math.cos(rel-Math.PI/2)*30,48+Math.sin(rel-Math.PI/2)*30);c.stroke();
+  c.strokeStyle="#ffd76a";c.beginPath();c.moveTo(48,48);c.lineTo(48+Math.cos(-Math.PI/2)*24,48+Math.sin(-Math.PI/2)*24);c.stroke();
+  c.fillStyle="#d4452b";c.beginPath();c.arc(48,48,3.6,0,TAU);c.fill();
+  c.textAlign="center";c.fillStyle="#f2a93b";c.font="800 10.5px 'Barlow Condensed',sans-serif";c.fillText("WIND",48,15);
+  c.fillStyle="#fff6dc";c.font="400 13px 'Alfa Slab One',serif";c.fillText(Math.round(wind.spd)+" kn",48,88);c.textAlign="left";
+}
+/* ================= HUD sync ================= */
+const goalEls=[];
+function buildPanels(){
+  const ul=$("goals");
+  GOALS.forEach((g,i)=>{const li=document.createElement("li");li.innerHTML="<span class='box'></span><span>"+g+"</span>";ul.appendChild(li);goalEls.push(li);});
+  const gg=$("goldGrid");let cells="";
+  for(let i=0;i<80;i++)cells+="<i></i>";
+  gg.innerHTML=cells;
+}
+function setBar(id,pct,cls){const b=$(id);b.querySelector("i").style.width=clamp(pct,0,100)+"%";b.className="bar"+(cls?" "+cls:"");}
+function syncHUD(){
+  const t=Math.max(0,Math.ceil(G.storm));
+  $("stormTime").textContent=Math.floor(t/60)+":"+(""+(t%60)).padStart(2,"0");
+  $("stormFill").style.width=(G.storm/330*100)+"%";
+  $("legLab").textContent="LEG "+leg()+" / 3";
+  const m=multNow();
+  document.querySelectorAll("#mult span").forEach(s=>s.classList.toggle("on",+s.dataset.m===m));
+  $("sbGold").textContent=P.gold;$("sbScore").textContent=fmt(G.score);$("sbBest").textContent=fmt(G.best);
+  const st=goalsState();
+  goalEls.forEach((li,i)=>{
+    const box=li.querySelector(".box");
+    li.classList.remove("ok","bad","done0");
+    if(i>=1&&i<=3&&st[i]){li.classList.add("ok");box.textContent="\u2713";}
+    else if(i===4&&G.grounded>0){li.classList.add("bad");box.textContent="\u2717";}
+    else if((i===0||i===5)&&G.win){li.classList.add("done0");box.textContent="\u25C6";}
+    else box.textContent="";
+  });
+  const gcount=(st[1]?1:0)+(st[2]?1:0)+(st[3]?1:0)+(G.grounded===0?1:0)+(G.win?2:0);
+  $("goalCount").textContent=Math.min(6,gcount)+" / 6";
+  const d=dist(P.x,P.y,PORT.x,PORT.y);
+  $("chartInfo").textContent="BANDA NEIRA "+(d/200).toFixed(1)+" NM \u00B7 WIND FROM THE "+compassOf(wind.dir+Math.PI)+" \u00B7 PORTS "+G.portsMade+"/"+PORTS.length;
+  const cm=COMMISSIONS[G.commIdx];
+  $("commStrip").innerHTML=cm?("LETTER <b>"+(G.commIdx+1)+" OF "+COMMISSIONS.length+"</b> \u00B7 "+cm.t+" \u00B7 <b>+"+cm.reward+"</b>")
+    :("ALL "+COMMISSIONS.length+" LETTERS ANSWERED \u00B7 THE SEA KNOWS OUR NAME");
+  const ri2=rankIdx();
+  $("rankLine").innerHTML=RANKS[ri2].name+" <span>RANK "+(ri2+1)+" OF "+RANKS.length+"</span>";
+  const cells=$("goldGrid").children;
+  for(let i=0;i<cells.length;i++)cells[i].className=i<P.gold?"full":"off";
+  $("goldNum").textContent=P.gold;
+  const load=loadFactor();
+  setBar("loadBar",load*100,load>1.0?"bad":load>0.7?"warn":"");
+  setBar("hullBar",P.hull,P.hull<30?"bad":P.hull<60?"warn":"");
+  setBar("floodBar",P.flood,P.flood>50?"bad":P.flood>20?"warn":"");
+  setBar("heelBar",Math.abs(P.heel)*100,Math.abs(P.heel)>0.72?"bad":Math.abs(P.heel)>0.5?"warn":"");
+  $("shipState").textContent=P.hull>75?"SOUND":P.hull>45?"BATTERED":P.hull>20?"LEAKING":"SINKING";
+  $("crewSails").textContent=P.crew.sails;$("crewGuns").textContent=P.crew.guns;$("crewPumps").textContent=P.crew.pumps;
+  $("crewTotal").textContent=P.crew.sails+P.crew.guns+P.crew.pumps;
+  $("gunNote").textContent=P.guns+" GUNS PER SIDE \u00B7 GUN CREW SPEEDS RELOAD";
+  const rt=reloadTime();
+  setBar("rlPort",(1-P.rl.port/rt)*100,P.rl.port>0?"warn":"");
+  setBar("rlStbd",(1-P.rl.stbd/rt)*100,P.rl.stbd>0?"warn":"");
+  $("contextPanel").style.display=G.enemyClose?"block":"none";
+  $("btnDump").disabled=P.gold<3;$("btnGun").disabled=P.gold<4||P.guns>=8;$("btnBribe").disabled=P.gold<6;
+  const lamp=(id,on,cls)=>{const e=$(id);e.className="lamp"+(on?" "+cls:"");};
+  lamp("lampHeel",Math.abs(P.heel)>0.55,"on-red");
+  lamp("lampWater",P.flood>5,"on-red");
+  lamp("lampBecalmed",windFactor()<0.15,"on-mustard");
+  lamp("lampPort",true,P.rl.port<=0?"on-green":"on-red");
+  lamp("lampStbd",true,P.rl.stbd<=0?"on-green":"on-red");
+  lamp("lampEnemy",!!G.enemyClose,"on-red");
+  $("lampSail").textContent="SAIL "+Math.round(P.sail*100)+"%";
+  if(document.activeElement!==$("sailSlider"))$("sailSlider").value=Math.round(P.sail*100);
+  drawGauge("gSpeed",(P.spd*0.032).toFixed(1),0,9,"kn","SPEED");
+  drawGauge("gHeel",Math.round(Math.abs(P.heel)*28),0,35,"\u00B0","HEEL");
+  drawGauge("gLoad",load,0,1.5,"","LOAD",load<0.5?"LIGHT":load<=1.02?"BALANCED":"OVERLOADED");
+  drawGauge("gHull",Math.round(P.hull)+"%",0,100,"","HULL");
+  drawWindGauge();
+}
+/* ================= end screen ================= */
+function gradeOf(total){return total>=24000?"S":total>=20000?"A":total>=15000?"B":total>=9000?"C":"D";}
+function drawVoyageChart(){
+  const cv=$("voyageChart"),c=cv.getContext("2d");c.setTransform(GWK,0,0,GWK,0,0);
+  const CW=cv.width/GWK,CH=cv.height/GWK;c.clearRect(0,0,CW,CH);
+  c.fillStyle="#f7edd0";c.fillRect(0,0,CW,CH);
+  const X0=10,X1=CW-10,Y0=12,Y1=CH-12;
+  c.strokeStyle="rgba(23,18,28,.13)";c.lineWidth=1;
+  for(let gx=X0;gx<=X1;gx+=38.7){c.beginPath();c.moveTo(gx,Y0);c.lineTo(gx,Y1);c.stroke();}
+  for(let gy=Y0;gy<=Y1;gy+=28.5){c.beginPath();c.moveTo(X0,gy);c.lineTo(X1,gy);c.stroke();}
+  const dur=Math.max(1,G.t),n=G.hist.length;
+  const px=i=>X0+(n<=1?0:i/(n-1))*(X1-X0);
+  const trace=(get,max,col)=>{if(!n)return;c.strokeStyle=col;c.lineWidth=2.2;c.beginPath();
+    G.hist.forEach((h,i)=>{const x=px(i),y=Y1-clamp(get(h)/max,0,1)*(Y1-Y0-8);i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();};
+  const cols={sunk:"#5b4bc4",post:"#2e8b57",ground:"#d4452b",wind:"#e79a12",board:"#b8860b"};
+  for(const ev of G.events){const x=X0+clamp(ev.t/dur,0,1)*(X1-X0);
+    c.strokeStyle=cols[ev.k]||"#5b4bc4";c.lineWidth=1.4;c.setLineDash([3,4]);
+    c.beginPath();c.moveTo(x,Y0+8);c.lineTo(x,Y1);c.stroke();c.setLineDash([]);
+    c.fillStyle=cols[ev.k]||"#5b4bc4";c.beginPath();c.arc(x,Y0+5,3.6,0,TAU);c.fill();}
+  trace(h=>h.spd,175,"#d4452b");
+  trace(h=>h.heel,1,"#1f8a80");
+  c.strokeStyle="#17121c";c.lineWidth=2;c.strokeRect(X0,Y0,X1-X0,Y1-Y0);
+}
+function showEnd(win,why,isBest,total){
+  $("endBigTitle").textContent=win?"THE GOLD IS LANDED":why==="storm"?"THE STORM TOOK HER":"SHE GOES DOWN";
+  $("endBanner").textContent=win?"Into Banda Neira with "+P.gold+" of 40 gold bars":
+    why==="storm"?"The storm closed over the Banda Sea before she made port":"Holed and flooding, she settled under the swell";
+  const prows=GOODS.filter(g=>(G.cargo[g.name]||0)>0).map(g=>{const t=G.cargo[g.name];
+    return "<div class='plRow'><span class='sw' style='background:"+g.col+"'></span>"+g.name+"<span class='t'>"+t+" T</span><span class='w'>"+fmt(t*g.price)+"</span></div>";}).join("");
+  $("plunderRows").innerHTML=(prows||"<div class='plRow'>THE HOLD IS EMPTY</div>")
+    +"<div class='plRow'><span class='sw' style='background:#f2a93b'></span>GOLD BARS<span class='t'>"+P.gold+"</span><span class='w'>"+fmt(P.gold*400)+"</span></div>";
+  $("plunderWorth").textContent=fmt(plunderWorth());
+  $("commDoneLine").textContent=G.commDone+" OF "+COMMISSIONS.length;
+  $("prizeSplit").textContent=(G.sunk-G.boardWins)+" / "+G.boardWins;
+  const ri=rankIdx();
+  $("ntRows").innerHTML=RANKS.map((r,i)=>"<div class='ntRow"+(i===ri?" cur":i<ri?" done":"")+"'>"+r.name+"<span class='th'>"
+    +(i===ri&&i<RANKS.length-1?("NEXT, "+fmt(Math.max(0,RANKS[i+1].at-total))+" TO GO"):fmt(r.at))+"</span></div>").join("");
+  $("rankLineEnd").textContent="RANK "+(ri+1)+" OF "+RANKS.length;
+  const gb=$("gradeBox");gb.textContent=gradeOf(total);
+  gb.style.borderColor=win?"#d4452b":"#17121c";gb.style.color=win?"#d4452b":"#17121c";
+  $("finalScore").textContent=fmt(total);
+  $("bestStamp").style.display=isBest?"block":"none";
+  const crew=P.crew.sails+P.crew.guns+P.crew.pumps;
+  const tl=Math.max(0,Math.floor(G.storm));
+  const tiles=[["GOLD INTACT",P.gold+"/40"],["SHIPS SUNK",G.sunk],["CLEAN TURNS",G.cleanTurns],["GROUNDINGS",G.grounded],
+    ["BROADSIDES",G.shots],["HITS",G.hits],["LONGEST SHOT",fmt(G.longest)+" YD"],["PORTS MADE",G.portsMade+"/"+PORTS.length]];
+  $("tiles").innerHTML=tiles.map(t=>"<div class='tile'><div class='k'>"+t[0]+"</div><div class='v'>"+t[1]+"</div></div>").join("");
+  const mx2=Math.max(1,...G.legScores),cols2=["#f2a93b","#eda33a","#d4452b"];
+  $("legChart").innerHTML=G.legScores.map((s2,i)=>"<div class='legCol'><div class='col' style='height:"+Math.max(7,s2/mx2*100)+"%;background:"+cols2[i]+"'></div><div class='cl'>LEG "+(i+1)+" \u00B7 "+fmt(s2)+"</div></div>").join("");
+  const got=FEATS.filter(f=>G.feats[f.id]).length;
+  $("featCount").textContent=got+" OF "+FEATS.length;
+  $("featGlyphs").innerHTML=FEATS.map(f=>"<span class='"+(G.feats[f.id]?"got":"")+"' title='"+f.t+"'>"+f.g+"</span>").join("");
+  $("voyageStrip").textContent="VOYAGE: DAY "+Math.max(1,Math.ceil(G.t/24))+" \u00B7 "+G.sunk+" PRIZES \u00B7 "+G.portsMade+" OF "+PORTS.length+" PORTS MADE \u00B7 "+G.commDone+" OF "+COMMISSIONS.length+" LETTERS DONE \u00B7 CREW "+crew+"/24 \u00B7 TIME LEFT "+Math.floor(tl/60)+":"+(""+(tl%60)).padStart(2,"0");
+  drawVoyageChart();
+  $("endOverlay").style.display="flex";
+}
+</script>
+<script>
+/* ================= input ================= */
+function doDump(){if(P.gold>=3&&!G.over){P.gold-=3;floatTxt(P.x,P.y-34,"\u22123 GOLD OVERBOARD","#ffd76a");radio("Three bars over the side, Captain. She rides lighter already.");}}
+function doBuyGun(){if(P.gold>=4&&P.guns<8&&!G.over){P.gold-=4;P.guns++;floatTxt(P.x,P.y-34,"NEW GUN FITTED","#ffd76a");radio("Another gun a side, Captain. Broader broadsides.");}}
+function doBribe(){if(P.gold>=6&&!G.over){P.gold-=6;let n=0;enemies.forEach(e=>{if(!e.dead&&dist(P.x,P.y,e.x,e.y)<520){e.flee=22;n++;}});
+  if(n)radio("Silver tongues, Captain \u2014 they fall back. For now.");}}
+function restart(){newGame();$("endOverlay").style.display="none";$("pick").style.display="none";
+  radio("Sails on the horizon, Captain. Pirates from the south, a VOC galley ahead. Carry the gold to Banda Neira.");}
+window.addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();keys[k]=true;
+  if(["arrowleft","arrowright","arrowup","arrowdown"," "].includes(k))e.preventDefault();
+  if(k==="q")fire("port"); if(k==="e")fire("stbd");
+  if(k==="g")doDump(); if(k==="c")doBuyGun(); if(k==="b")doBribe();
+  if(k==="r")restart();
+  if(G.boarding&&["1","2","3"].includes(k))boardChoice(+k-1);
+  else if(G.cardsOpen&&["1","2","3"].includes(k))chooseCard(+k-1);
+});
+window.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;});
+document.querySelectorAll(".stepper button").forEach(b=>b.addEventListener("click",()=>{
+  const c=b.dataset.c,d=+b.dataset.d,pool=P.crew;
+  if(d>0){const others=["sails","guns","pumps"].filter(x=>x!==c).sort((a,b2)=>pool[b2]-pool[a]);
+    if(pool[others[0]]>0){pool[others[0]]--;pool[c]++;}}
+  else if(pool[c]>0){pool[c]--;pool[c==="sails"?"guns":"sails"]++;}
+}));
+$("againBtn").addEventListener("click",restart);
+$("btnDump").addEventListener("click",doDump);
+$("btnGun").addEventListener("click",doBuyGun);
+$("btnBribe").addEventListener("click",doBribe);
+document.querySelectorAll(".bbtn[data-bm]").forEach(b=>b.addEventListener("click",()=>boardChoice(+b.dataset.bm)));
+$("sailSlider").addEventListener("input",e=>{P.sail=e.target.value/100;});
+sea.addEventListener("pointerdown",e=>{
+  const r=sea.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*SW;
+  P.sail=clamp(P.sail+(x<SW/2?-0.2:0.2),0,1);
+});
+/* ================= loop ================= */
+function drawAll(){drawSea();drawHorizon();drawMinimap();syncHUD();}
+let last=performance.now();
+function loop(now){
+  const dt=clamp((now-last)/1000,0,0.05);last=now;
+  if(!shotMode){step(dt);drawAll();}
+  requestAnimationFrame(loop);
+}
+
+/* ================= boarding action (v5) ================= */
+const BMOVES=["STORM THE POOP","HOLD THE RAIL","SLASH THE SHROUDS"];
+function startBoarding(e){
+  if(G.boarding||G.over)return;
+  G.boarding={e,round:1,our:P.crew.sails+P.crew.guns+P.crew.pumps,ourMax:P.crew.sails+P.crew.guns+P.crew.pumps,
+    her:e.crew,herMax:e.crew,log:[],done:false};
+  G.events.push({t:G.t,k:"board"});
+  $("board").style.display="flex";
+  radio("Grapples away, Captain! "+e.captain+" fights for the "+e.ship+"!");
+  syncBoard();
+}
+function boardChoice(k){
+  const B=G.boarding;if(!B||B.done)return;
+  const her=Math.floor(vrng()*3);
+  const beats=(a,b)=>(a===0&&b===2)||(a===2&&b===1)||(a===1&&b===0);
+  let res,ol,hl;
+  if(k===her){ol=3+Math.floor(vrng()*3);hl=3+Math.floor(vrng()*3);res="HAND TO HAND";}
+  else if(beats(k,her)){hl=6+Math.floor(vrng()*5);ol=1+Math.floor(vrng()*3);res="CARRIED";}
+  else{ol=5+Math.floor(vrng()*4);hl=1+Math.floor(vrng()*3);res="THROWN BACK";}
+  B.our=Math.max(0,B.our-ol);B.her=Math.max(0,B.her-hl);
+  B.log.push({txt:"<b><span class='rd'>ROUND "+B.round+":</span></b> "+BMOVES[k]+" AGAINST "+BMOVES[her]+": <b>"+res+"</b>, "+ol+" OF OURS AND "+hl+" OF HERS DOWN"});
+  B.round++;
+  sfx(res==="CARRIED"?220:110,.3,"sawtooth",.2);shake=6;
+  if(B.her<=0||B.our<=0||B.round>3)finishBoarding();else syncBoard();
+}
+function finishBoarding(){
+  const B=G.boarding,e=B.e;B.done=true;
+  const win=B.her<=0||B.our>B.her;
+  if(win){
+    e.dead=true;e.sinkT=0;G.sunk++;G.boardWins++;
+    G.score+=600;takeCargo(2+Math.floor(vrng()*3));P.gold+=3;
+    if(e.captain)G.captainsTaken++,G.score+=e.bounty;
+    B.log.push({txt:"<b>SHE STRIKES HER COLOURS!</b> THE "+e.ship.toUpperCase()+" IS OURS \u2014 PRIZE GOODS TO THE HOLD"+(e.captain?", AND "+e.captain.toUpperCase()+"'S BOUNTY CLAIMED.":".")});
+    toast("PRIZE TAKEN BY BOARDING!");
+    radio("The prize is ours, Captain! Her hold goes into ours.");
+  }else{
+    P.gold=Math.max(0,P.gold-3);P.hull=clamp(P.hull-8,1,100);e.flee=6;
+    B.log.push({txt:"<b>THEY THROW US BACK!</b> WE CUT THE GRAPPLES AND SHEER OFF, THREE BARS THE POORER FOR IT."});
+    toast("BOARDED OFF \u2014 SHE SHEERS AWAY");
+    radio("They were too many, Captain. We cut away and live to sail.");
+  }
+  syncBoard();
+  setTimeout(()=>{if(!shotMode){$("board").style.display="none";G.boarding=null;}},2800);
+}
+function syncBoard(){
+  const B=G.boarding;if(!B)return;const e=B.e;
+  $("boardSub").textContent="AGAINST "+e.captain.toUpperCase()+", CAPTAIN "+(e.capIdx+1)+" OF "+CAPTAINS.length+", ABOARD THE "+e.ship.toUpperCase();
+  $("bbOurTxt").textContent=B.our+" OF "+B.ourMax+" HANDS";
+  $("bbHerTxt").textContent=B.her+" OF "+B.herMax+" HANDS";
+  $("bbOur").style.width=(B.our/Math.max(1,B.ourMax)*100)+"%";
+  $("bbHer").style.width=(B.her/Math.max(1,B.herMax)*100)+"%";
+  const flavor=["HER MEN DRAW UP ACROSS THE WAIST WITH PIKES.","HER CAPTAIN CALLS FOR ONE MORE RUSH.","OUR LADS CROUCH BEHIND THE RAIL, BLADES READY."];
+  $("boardNote").textContent=B.done?(B.her<=0||B.our>B.her?"SHE STRIKES HER COLOURS \u2014 THE PRIZE IS OURS":"WE CUT THE GRAPPLES AND SHEER OFF")
+    :"GRAPPLES AWAY \u00B7 ROUND "+Math.min(3,B.round)+" OF 3 \u00B7 "+flavor[Math.min(2,B.round-1)];
+  $("boardLog").innerHTML=B.log.length?B.log.slice(-3).map(l=>"<p>"+l.txt+"</p>").join("")
+    :"<p><b><span class='rd'>ROUND 1:</span></b> THE CREWS MEET AT THE RAIL \u2014 CHOOSE THE FIRST MOVE, CAPTAIN.</p>";
+  document.querySelectorAll(".bbtn[data-bm]").forEach(b=>b.classList.remove("sel"));
+  drawBoardSea();
+}
+/* a ship from the side: hull, yards and sails, crew along the deck. dir=+1 bow to the right. */
+function drawSideShip(c,x,y,L,dir,hullCol,sailCol,kind,crewN){
+  c.save();c.translate(x,y);c.scale(dir,1);
+  c.fillStyle=hullCol;c.strokeStyle="#17121c";c.lineWidth=Math.max(2,L*0.006);
+  c.beginPath();
+  c.moveTo(-L*0.46,0);
+  c.quadraticCurveTo(-L*0.52,-L*0.11,-L*0.40,-L*0.135);
+  c.lineTo(L*0.30,-L*0.135);
+  c.quadraticCurveTo(L*0.49,-L*0.12,L*0.53,-L*0.01);
+  c.quadraticCurveTo(L*0.30,L*0.105,-L*0.10,L*0.115);
+  c.quadraticCurveTo(-L*0.38,L*0.105,-L*0.46,0);
+  c.closePath();c.fill();c.stroke();
+  c.fillStyle="#f2a93b";c.fillRect(-L*0.40,-L*0.088,L*0.78,L*0.020);
+  c.fillStyle=hullCol;c.strokeStyle="#17121c";
+  c.fillRect(-L*0.475,-L*0.215,L*0.105,L*0.095);c.strokeRect(-L*0.475,-L*0.215,L*0.105,L*0.095);
+  c.fillStyle="#ffd76a";
+  for(let i=0;i<3;i++)c.fillRect(-L*0.455+i*L*0.032,-L*0.185,L*0.016,L*0.02);
+  c.strokeStyle="#3a2415";c.lineWidth=Math.max(2,L*0.008);
+  c.beginPath();c.moveTo(L*0.47,-L*0.10);c.lineTo(L*0.68,-L*0.26);c.stroke();
+  const mast=(mx,top)=>{c.strokeStyle="#3a2415";c.lineWidth=Math.max(2.4,L*0.011);c.beginPath();c.moveTo(mx,-L*0.12);c.lineTo(mx,top);c.stroke();};
+  const sqSail=(mx,top,w,h)=>{c.fillStyle=sailCol;c.strokeStyle="#17121c";c.lineWidth=1.4;
+    c.beginPath();c.moveTo(mx-w/2,top);c.quadraticCurveTo(mx,top+h*0.16,mx+w/2,top);
+    c.lineTo(mx+w*0.42,top+h);c.quadraticCurveTo(mx,top+h*0.86,mx-w*0.42,top+h);c.closePath();c.fill();c.stroke();};
+  if(kind==="lateen"){
+    mast(-L*0.02,-L*0.60);
+    c.strokeStyle="#3a2415";c.lineWidth=Math.max(2,L*0.009);
+    c.beginPath();c.moveTo(-L*0.30,-L*0.15);c.lineTo(L*0.13,-L*0.585);c.stroke();
+    c.fillStyle=sailCol;c.strokeStyle="#17121c";c.lineWidth=1.4;
+    c.beginPath();c.moveTo(-L*0.295,-L*0.165);c.lineTo(L*0.115,-L*0.565);c.lineTo(L*0.175,-L*0.15);c.closePath();c.fill();c.stroke();
+    mast(-L*0.33,-L*0.42);
+    c.beginPath();c.moveTo(-L*0.50,-L*0.13);c.lineTo(-L*0.245,-L*0.405);c.stroke();
+    c.beginPath();c.moveTo(-L*0.495,-L*0.145);c.lineTo(-L*0.255,-L*0.39);c.lineTo(-L*0.20,-L*0.145);c.closePath();c.fill();c.stroke();
+  }else{
+    mast(L*0.16,-L*0.62);mast(-L*0.24,-L*0.50);
+    sqSail(L*0.16,-L*0.615,L*0.30,L*0.20);sqSail(L*0.16,-L*0.40,L*0.36,L*0.22);
+    sqSail(-L*0.24,-L*0.495,L*0.25,L*0.17);sqSail(-L*0.24,-L*0.31,L*0.30,L*0.185);
+    c.fillStyle=sailCol;c.strokeStyle="#17121c";c.lineWidth=1.4;
+    c.beginPath();c.moveTo(L*0.665,-L*0.25);c.lineTo(L*0.175,-L*0.60);c.lineTo(L*0.175,-L*0.145);c.closePath();c.fill();c.stroke();
+  }
+  c.fillStyle="#d4452b";c.beginPath();c.moveTo(L*0.16,-L*0.62);c.lineTo(L*0.16+L*0.075,-L*0.585);c.lineTo(L*0.16,-L*0.55);c.closePath();c.fill();
+  const n=Math.min(44,crewN||0);
+  for(let i=0;i<n;i++){const cx=-L*0.38+(i%22)*L*0.0375,row=Math.floor(i/22);
+    c.fillStyle=i%3?"#f5eeda":"#d4452b";c.beginPath();c.arc(cx,-L*0.148-row*L*0.030,L*0.0105,0,TAU);c.fill();}
+  c.restore();
+}
+function drawBoardSea(){
+  const B=G.boarding;if(!B)return;
+  const cv=$("boardSea"),c=cv.getContext("2d"),W=1240,H=318;
+  c.setTransform(GWK,0,0,GWK,0,0);c.clearRect(0,0,W,H);
+  const sky=c.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#1d3a4a");sky.addColorStop(0.52,"#a8543f");sky.addColorStop(0.72,"#f2a93b");sky.addColorStop(0.78,"#0d4a52");sky.addColorStop(1,"#0a3f47");
+  c.fillStyle=sky;c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(255,246,220,.35)";
+  for(let i=0;i<26;i++){const rx=vrng()*W;c.fillRect(rx,238+vrng()*70,26+vrng()*30,1.6);}
+  drawSideShip(c,330,238,470,1,"#6b4423","#f5eeda","square",B.our);
+  drawSideShip(c,910,238,470,-1,B.e.kind==="voc"?"#2b3a67":"#7a2d1d","#e8dcc0",B.e.kind==="voc"?"square":"lateen",B.her);
+  c.strokeStyle="rgba(23,18,28,.8)";c.lineWidth=2;c.setLineDash([6,5]);
+  c.beginPath();c.moveTo(548,196);c.lineTo(692,196);c.stroke();
+  c.beginPath();c.moveTo(552,214);c.lineTo(688,214);c.stroke();c.setLineDash([]);
+  c.fillStyle="rgba(245,238,218,.5)";
+  for(let i=0;i<6;i++){c.beginPath();c.arc(590+vrng()*60,150+vrng()*46,10+vrng()*16,0,TAU);c.fill();}
+}
+
+
+/* ================= dossier scenes (v5): the cover and the chart ================= */
+function drawCover(){
+  $("coverScene").style.display="block";
+  const c=$("coverCv").getContext("2d"),W=1280,H=800;
+  c.setTransform(GWK,0,0,GWK,0,0);
+  const sky=c.createLinearGradient(0,0,0,470);
+  sky.addColorStop(0,"#0e3a4d");sky.addColorStop(0.55,"#1f8a80");sky.addColorStop(0.85,"#e8955a");sky.addColorStop(1,"#f7b733");
+  c.fillStyle=sky;c.fillRect(0,0,W,470);
+  const seaG=c.createLinearGradient(0,470,0,H);
+  seaG.addColorStop(0,"#177e78");seaG.addColorStop(1,"#0b4653");
+  c.fillStyle=seaG;c.fillRect(0,470,W,H-470);
+  c.strokeStyle="rgba(255,246,220,.20)";c.lineWidth=1.5;
+  for(let i=-6;i<=6;i++){c.beginPath();c.moveTo(640+i*36,470);c.lineTo(640+i*150,800);c.stroke();}
+  for(let i=0;i<5;i++){const y=486+Math.pow(i+1,1.6)*22;c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  c.fillStyle="rgba(20,60,55,.5)";
+  c.beginPath();c.moveTo(880,470);c.quadraticCurveTo(960,428,1060,470);c.closePath();c.fill();
+  c.beginPath();c.moveTo(120,470);c.quadraticCurveTo(180,442,250,470);c.closePath();c.fill();
+  drawSideShip(c,905,505,400,-1,"#2b3a67","#e8dcc0","square",30);
+  drawSideShip(c,330,560,540,1,"#6b4423","#f5eeda","square",24);
+  c.fillStyle="#ffd76a";c.strokeStyle="#17121c";
+  for(let i=0;i<=9;i++){const t=i/9,ix=(1-t)*(1-t)*600+2*(1-t)*t*695+t*t*790,iy=(1-t)*(1-t)*520+2*(1-t)*t*430+t*t*478;
+    c.beginPath();c.arc(ix,iy,5.5,0,TAU);c.fill();c.lineWidth=1.2;c.stroke();}
+  c.fillStyle="rgba(245,238,218,.55)";
+  [[585,528,26],[560,540,34],[612,512,18],[540,522,20]].forEach(s2=>{c.beginPath();c.arc(s2[0],s2[1],s2[2],0,TAU);c.fill();});
+  c.fillStyle="rgba(220,245,245,.85)";
+  [[800,492],[822,486],[782,496]].forEach(s2=>{c.beginPath();c.moveTo(s2[0]-7,500);c.lineTo(s2[0],478);c.lineTo(s2[0]+7,500);c.closePath();c.fill();});
+  /* top strip */
+  c.fillStyle="#15101a";c.fillRect(0,0,W,36);
+  c.fillStyle="#f0e4c4";c.font="800 15.5px 'Barlow Condensed',sans-serif";c.textAlign="left";
+  c.fillText("DAY "+Math.max(1,Math.ceil(G.t/24))+" \u00B7 6 BELLS",14,23);
+  const cm=COMMISSIONS[G.commIdx],ri=rankIdx();
+  const mid="LETTER "+(G.commIdx+1)+" OF "+COMMISSIONS.length+": "+cm.t+" \u00B7 +"+cm.reward;
+  c.textAlign="center";c.fillText(mid,640,23);
+  const right=RANKS[ri].name+", RANK "+(ri+1)+" OF "+RANKS.length+" \u00B7 "+fmt(G.score)+" DOUBLOONS";
+  c.textAlign="right";c.fillStyle="#f2a93b";c.fillText(right,1266,23);c.textAlign="left";
+  /* headline */
+  c.font="400 86px 'Alfa Slab One',serif";c.textAlign="center";
+  c.lineWidth=13;c.strokeStyle="#17121c";c.strokeText("GIVE HER THE GUNS!",640,116);
+  c.fillStyle="#f2a93b";c.fillText("GIVE HER THE GUNS!",640,116);
+  c.fillStyle="#15101a";c.fillRect(340,128,600,30);
+  c.fillStyle="#fff6dc";c.font="800 17px 'Barlow Condensed',sans-serif";
+  c.fillText("ON THE UP-ROLL \u00B7 THE PINISI GOLDWAKE OPENS FIRE",640,149);c.textAlign="left";
+  /* longest-shot plate */
+  c.fillStyle="#d4452b";c.fillRect(648,556,214,30);
+  c.fillStyle="#fff6dc";c.font="400 16px 'Alfa Slab One',serif";c.textAlign="center";
+  c.fillText("LONGEST SHOT "+fmt(G.longest)+" YD",755,577);c.textAlign="left";
+  /* panel helpers */
+  const panel=(x,y,w,h)=>{c.fillStyle="#f0e4c4";c.fillRect(x,y,w,h);c.strokeStyle="#17121c";c.lineWidth=2.5;c.strokeRect(x,y,w,h);
+    c.fillStyle="#c8892a";c.fillRect(x+w/2-22,y-6,44,11);c.strokeStyle="#17121c";c.lineWidth=2;c.strokeRect(x+w/2-22,y-6,44,11);};
+  const ptitle=(x,y,t,s)=>{c.fillStyle="#17121c";c.font="400 "+(s||19)+"px 'Alfa Slab One',serif";c.textAlign="left";c.fillText(t,x,y);};
+  const brow=(x,y,lab,val,w)=>{c.fillStyle="#17121c";c.font="800 16.5px 'Barlow Condensed',sans-serif";c.textAlign="left";c.fillText(lab,x,y);
+    c.font="400 16.5px 'Alfa Slab One',serif";const vw=c.measureText(val).width;c.fillText(val,x+w-vw,y);
+    const lw=c.measureText(lab).width;c.fillStyle="rgba(23,18,28,.4)";
+    for(let dx=x+lw+7;dx<x+w-vw-7;dx+=7)c.fillRect(dx,y-4,2.6,2.6);c.fillStyle="#17121c";};
+  /* left: mini chart */
+  panel(14,168,252,250);
+  const region=P.x>=1650?(P.y>=975?"THE REEF TEETH":"THE COMPANY WATER"):(P.y>=975?"THE MONSOON ROAD":"THE SPICE GROVES");
+  ptitle(28,196,region,17.5);
+  c.fillStyle="#e7d6ab";c.fillRect(28,208,224,132);c.strokeStyle="#17121c";c.lineWidth=1.6;c.strokeRect(28,208,224,132);
+  const crng=mulberry(31);
+  for(let gy=0;gy<4;gy++)for(let gx=0;gx<6;gx++){const r=crng();
+    if(r<0.30){c.fillStyle="rgba(31,138,128,.45)";c.fillRect(29+gx*37,209+gy*33,35,31);}}
+  c.fillStyle="rgba(212,69,43,.5)";c.fillRect(29+4*37,209+1*33,35,31);
+  c.strokeStyle="#8a5a10";c.lineWidth=2;c.setLineDash([5,4]);
+  c.beginPath();c.moveTo(40,326);c.lineTo(110,282);c.lineTo(178,246);c.lineTo(238,220);c.stroke();c.setLineDash([]);
+  const sqC=String.fromCharCode(65+Math.floor(P.x/550)),sqR=Math.floor(P.y/390)+1;
+  const pcx=29+Math.floor(P.x/550)*37+17,pcy=209+Math.floor(P.y/390)*33+16;
+  c.strokeStyle="#17121c";c.lineWidth=2.4;c.beginPath();c.arc(pcx,pcy,9,0,TAU);c.stroke();
+  c.fillStyle="#17121c";c.font="800 15px 'Barlow Condensed',sans-serif";
+  c.fillText("SEA 3 OF "+REGIONS.length+" \u00B7 SQUARE "+sqC+sqR,28,362);
+  c.fillText(PORTS.length+" PORTS \u00B7 "+G.portsMade+" MADE",28,384);
+  c.fillText("WIND FROM THE "+compassOf(wind.dir+Math.PI),28,406);
+  /* right: compass + wind */
+  panel(1014,168,252,250);
+  const cxp=1140,cyp=246;
+  c.fillStyle="#f7edd0";c.beginPath();c.arc(cxp,cyp,60,0,TAU);c.fill();
+  c.strokeStyle="#17121c";c.lineWidth=3;c.beginPath();c.arc(cxp,cyp,60,0,TAU);c.stroke();
+  c.lineWidth=1.2;c.beginPath();c.arc(cxp,cyp,44,0,TAU);c.stroke();
+  c.fillStyle="#17121c";c.font="400 15px 'Alfa Slab One',serif";c.textAlign="center";
+  c.fillText("N",cxp,208);c.fillText("S",cxp,296);c.fillText("E",cxp+50,251);c.fillText("W",cxp-50,251);
+  const wa=bearingOf(wind.dir+Math.PI)-Math.PI/2;
+  c.strokeStyle="#d4452b";c.lineWidth=4;c.beginPath();c.moveTo(cxp,cyp);c.lineTo(cxp+Math.cos(wa)*40,cyp+Math.sin(wa)*40);c.stroke();
+  c.strokeStyle="#17121c";c.lineWidth=2.4;c.beginPath();c.moveTo(cxp,cyp);c.lineTo(cxp-Math.cos(wa)*26,cyp-Math.sin(wa)*26);c.stroke();
+  c.fillStyle="#d4452b";c.beginPath();c.arc(cxp,cyp,4.5,0,TAU);c.fill();
+  const rel=Math.abs(norm(P.h-wind.dir));
+  const sailWord=rel<0.42?"IN IRONS":rel<1.1?"CLOSE HAUL":rel<1.9?"BEAM REACH":rel<2.7?"BROAD REACH":"RUNNING";
+  c.fillStyle="#17121c";c.font="400 17.5px 'Alfa Slab One',serif";
+  c.fillText("WIND "+compassShort(wind.dir+Math.PI)+" "+Math.round(wind.spd)+" KN",cxp,340);
+  c.font="800 16px 'Barlow Condensed',sans-serif";
+  c.fillText(sailWord+" "+(P.spd*0.032).toFixed(1)+" KN",cxp,364);
+  c.fillText("GLASS 30.05 STEADY",cxp,388);c.textAlign="left";
+  /* feats strip */
+  const gotF=FEATS.filter(f=>G.feats[f.id]);
+  c.font="800 17px 'Barlow Condensed',sans-serif";c.textAlign="center";c.fillStyle="#ffd76a";
+  c.fillText("FEATS "+gotF.length+" OF "+FEATS.length+" SEALED \u00B7 "+gotF.map(f=>f.g).join(" "),640,640);c.textAlign="left";
+  /* bottom band */
+  const BY=650,BH=132;
+  panel(14,BY,302,BH);ptitle(28,BY+28,"THE SHIP");
+  brow(28,BY+56,"PINISI \u00B7 GUNS A SIDE",""+P.guns,274);
+  brow(28,BY+82,"1 SAILS",""+P.crew.sails,274);
+  brow(28,BY+108,"2 GUNS \u00B7 RELOAD "+reloadTime().toFixed(0)+" S",""+P.crew.guns,274);
+  panel(328,BY,302,BH);ptitle(342,BY+28,"CARGO");
+  let hx2=342;const holdW=274;
+  GOODS.forEach(g=>{const t=G.cargo[g.name]||0;if(!t)return;const w2=holdW*t/35;
+    c.fillStyle=g.col;c.fillRect(hx2,BY+44,w2,20);hx2+=w2;});
+  c.strokeStyle="#17121c";c.lineWidth=1.8;c.strokeRect(342,BY+44,holdW,20);
+  brow(342,BY+88,"OF 35 TONS \u00B7 GOODS",G.cargoTons+" \u00B7 "+Object.keys(G.cargo).length+" OF "+GOODS.length,274);
+  brow(342,BY+114,"GOLD ABOARD",P.gold+" BARS",274);
+  panel(642,BY,302,BH);
+  const tiles=[[G.captainsTaken,"CAPTAINS TAKEN"],[gotF.length,"FEATS SEALED"],[G.portsMade,"PORTS MADE"],[G.commDone,"LETTERS DONE"]];
+  tiles.forEach((t,i)=>{const tx=656+(i%2)*147,ty=BY+12+Math.floor(i/2)*58;
+    c.strokeStyle="rgba(23,18,28,.35)";c.lineWidth=1.4;c.strokeRect(tx,ty,139,52);
+    c.fillStyle=i===0?"#d4452b":"#17121c";c.font="400 27px 'Alfa Slab One',serif";c.fillText(t[0],tx+10,ty+30);
+    c.fillStyle="#6d6249";c.font="800 11.5px 'Barlow Condensed',sans-serif";c.fillText(t[1],tx+10,ty+46);});
+  panel(956,BY,302,BH);ptitle(970,BY+28,"THE GUNS");
+  c.fillStyle="#d4452b";c.fillRect(970,BY+40,150,21);
+  c.fillStyle="#fff6dc";c.font="800 14.5px 'Barlow Condensed',sans-serif";c.fillText("PORT \u00B7 "+P.guns+" READY",976,BY+55);
+  c.fillStyle="#3a3348";c.fillRect(1128,BY+40,116,21);
+  c.fillStyle="#cfc4a4";c.font="800 13px 'Barlow Condensed',sans-serif";c.fillText("STBD LOADING",1140,BY+55);
+  const bar3=(lab,v,y)=>{c.fillStyle="#17121c";c.font="800 14.5px 'Barlow Condensed',sans-serif";c.fillText(lab,970,y);
+    c.fillStyle="#d8cba6";c.fillRect(1030,y-11,150,11);c.fillStyle="#1f8a80";c.fillRect(1030,y-11,150*clamp(v,0,100)/100,11);
+    c.strokeStyle="#17121c";c.lineWidth=1.2;c.strokeRect(1030,y-11,150,11);
+    c.font="400 14.5px 'Alfa Slab One',serif";c.textAlign="right";c.fillText(Math.round(v),1244,y);c.textAlign="left";};
+  bar3("HULL",P.hull,BY+82);bar3("SAILS",P.sail*100,BY+105);bar3("CREW",(P.crew.sails+P.crew.guns+P.crew.pumps)/24*100,BY+128);
+}
+function drawChart(){
+  $("chartScene").style.display="block";
+  const c=$("chartCv").getContext("2d"),W=1280,H=800;
+  c.setTransform(GWK,0,0,GWK,0,0);
+  c.fillStyle="#e9dcbc";c.fillRect(0,0,W,H);
+  c.strokeStyle="rgba(23,18,28,.09)";c.lineWidth=1;
+  for(let x=0;x<=W;x+=64){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+  for(let y=0;y<=H;y+=64){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  c.strokeStyle="#17121c";c.lineWidth=2;c.strokeRect(10,10,W-20,H-20);
+  c.fillStyle="#17121c";c.font="400 44px 'Alfa Slab One',serif";c.textAlign="left";
+  c.fillText("THE CHART OF THE BANDA SEA",24,58);
+  c.font="800 15px 'Barlow Condensed',sans-serif";c.textAlign="right";
+  c.fillText("SIX WATERS \u00B7 TEN PORTS \u00B7 EVERY CAPTAIN PRICED",1256,52);c.textAlign="left";
+  const MX=24,MY=84,MW=796,MH=512;
+  c.strokeStyle="#17121c";c.lineWidth=2.5;c.strokeRect(MX,MY,MW,MH);
+  const px=x=>MX+x/3300*MW, py=y=>MY+y/1950*MH;
+  c.fillStyle="rgba(23,18,28,.30)";c.font="400 15px 'Alfa Slab One',serif";
+  c.fillText("THE SPICE GROVES",70,150);c.fillText("THE COMPANY WATER",520,150);
+  c.fillText("THE MONSOON ROAD",70,540);c.fillText("THE REEF TEETH",560,540);
+  ISLANDS.forEach((is,i)=>{c.beginPath();
+    ISHAPES[i].forEach((p,k)=>{const X=px(is.x+p[0]),Y=py(is.y+p[1]);k?c.lineTo(X,Y):c.moveTo(X,Y);});
+    c.closePath();c.fillStyle="#8fae4e";c.fill();c.strokeStyle="rgba(23,18,28,.5)";c.lineWidth=1.2;c.stroke();});
+  c.strokeStyle="#8a5a10";c.lineWidth=2;c.setLineDash([8,6]);
+  c.beginPath();c.moveTo(px(START.x),py(START.y));c.lineTo(px(POSTS[0].x),py(POSTS[0].y));c.lineTo(px(POSTS[1].x),py(POSTS[1].y));c.lineTo(px(PORT.x),py(PORT.y));c.stroke();c.setLineDash([]);
+  PORTS.forEach(p=>{const X=px(p.x),Y=py(p.y);
+    c.fillStyle=p.made?"#b8860b":"#f2a93b";c.strokeStyle="#17121c";c.lineWidth=1.6;
+    c.beginPath();c.arc(X,Y,5.5,0,TAU);c.fill();c.stroke();
+    c.fillStyle="#17121c";c.font="400 12.5px 'Alfa Slab One',serif";
+    if(X>px(2400)){c.textAlign="right";c.fillText(p.name,X-9,Y+4);c.textAlign="left";}
+    else c.fillText(p.name,X+9,Y+4);});
+  {const X=px(PORT.x),Y=py(PORT.y);
+   c.fillStyle="#17121c";c.fillRect(X-1.5,Y-24,3,20);c.fillStyle="#d4452b";
+   c.beginPath();c.moveTo(X+1.5,Y-24);c.lineTo(X+17,Y-19.5);c.lineTo(X+1.5,Y-15);c.closePath();c.fill();}
+  {const X=px(P.x),Y=py(P.y);
+   c.strokeStyle="#17121c";c.lineWidth=2;c.beginPath();c.arc(X,Y,11,0,TAU);c.stroke();
+   c.fillStyle="#17121c";c.beginPath();c.moveTo(X,Y-8);c.lineTo(X+5,Y+6);c.lineTo(X-5,Y+6);c.closePath();c.fill();}
+  const top3=[...CAPTAINS].sort((a,b)=>b.bounty-a.bounty).slice(0,3);
+  const posterAt=[[120,150],[610,120],[336,388]];
+  top3.forEach((cap,i)=>{const X=MX+posterAt[i][0],Y=MY+posterAt[i][1];
+    c.fillStyle="#f7edd0";c.fillRect(X,Y,128,96);c.strokeStyle="#17121c";c.lineWidth=2;c.strokeRect(X,Y,128,96);
+    c.fillStyle="#d4452b";c.fillRect(X,Y,128,20);
+    c.fillStyle="#fff6dc";c.font="400 12.5px 'Alfa Slab One',serif";c.textAlign="center";c.fillText("WANTED",X+64,Y+15);
+    c.fillStyle="#f2c184";c.beginPath();c.arc(X+24,Y+46,13,0,TAU);c.fill();c.strokeStyle="#17121c";c.lineWidth=1.4;c.stroke();
+    c.fillStyle="#17121c";c.beginPath();c.arc(X+24,Y+38,13,Math.PI*1.05,Math.PI*1.95);c.closePath();c.fill();
+    const short=cap.name.split(",")[0].split(" ").pop().toUpperCase();
+    c.fillStyle="#17121c";c.font="800 13px 'Barlow Condensed',sans-serif";c.fillText(short,X+76,Y+42);
+    c.fillStyle="#d4452b";c.font="400 17px 'Alfa Slab One',serif";c.fillText(fmt(cap.bounty),X+76,Y+64);
+    c.fillStyle="#6d6249";c.font="800 10.5px 'Barlow Condensed',sans-serif";c.fillText(cap.kind==="voc"?"COMPANY CAPTAIN":"FREE CAPTAIN",X+64,Y+88);c.textAlign="left";});
+  /* right panel: the six waters */
+  c.fillStyle="#f0e4c4";c.fillRect(844,84,412,512);c.strokeStyle="#17121c";c.lineWidth=2.5;c.strokeRect(844,84,412,512);
+  c.fillStyle="#c8892a";c.fillRect(1028,78,44,11);c.strokeStyle="#17121c";c.lineWidth=2;c.strokeRect(1028,78,44,11);
+  c.fillStyle="#17121c";c.font="400 23px 'Alfa Slab One',serif";c.fillText("THE SIX WATERS",862,122);
+  REGIONS.forEach((r,i)=>{const y=142+i*74;
+    if(i>0){c.strokeStyle="rgba(23,18,28,.25)";c.lineWidth=1;c.beginPath();c.moveTo(862,y-14);c.lineTo(1238,y-14);c.stroke();}
+    c.fillStyle="#17121c";c.font="400 16.5px 'Alfa Slab One',serif";c.fillText(r.name,862,y+12);
+    c.fillStyle="#d4452b";c.font="800 12.5px 'Barlow Condensed',sans-serif";c.textAlign="right";c.fillText(r.tag,1238,y+12);c.textAlign="left";
+    c.fillStyle="#17121c";c.font="600 14.5px 'Barlow Condensed',sans-serif";
+    c.fillText((r.ports.indexOf("OF")>=0?r.ports+" PORTS":r.ports)+" \u00B7 SELLS "+r.sells,862,y+34);
+    c.fillText("BUYS "+r.buys,862,y+54);});
+  /* bottom blocks */
+  const blocks=[[PORTS.length,"PORTS"],[CARDS.length,"REFITS"],[COMMISSIONS.length,"LETTERS"]];
+  blocks.forEach((b,i)=>{const x=24+i*276;
+    c.fillStyle="#17121c";c.font="400 56px 'Alfa Slab One',serif";c.fillText(b[0],x,676);
+    c.font="800 16px 'Barlow Condensed',sans-serif";c.fillText(b[1],x,700);});
+  const subs=[[GOODS.length,"GOODS"],[CAPTAINS.length,"CAPTAINS WANTED"],[FEATS.length,"FEATS"],[RANKS.length,"RANKS"]];
+  subs.forEach((s,i)=>{const x=844+(i%2)*206,y=634+Math.floor(i/2)*50;
+    c.fillStyle=i===1?"#d4452b":"#17121c";c.font="400 30px 'Alfa Slab One',serif";c.fillText(s[0],x,y+14);
+    c.font="800 12.5px 'Barlow Condensed',sans-serif";c.fillStyle="#17121c";c.fillText(s[1],x,y+32);});
+  c.fillStyle="#15101a";c.fillRect(24,722,1232,42);
+  c.fillStyle="#f0e4c4";c.font="400 18.5px 'Alfa Slab One',serif";c.textAlign="center";
+  c.fillText(PORTS.length+" PORTS \u00B7 "+GOODS.length+" GOODS \u00B7 "+CARDS.length+" REFITS \u00B7 "+REGIONS.length+" WATERS \u00B7 "+COMMISSIONS.length+" LETTERS \u00B7 "+FEATS.length+" FEATS \u00B7 "+CAPTAINS.length+" NAMED CAPTAINS \u00B7 "+RANKS.length+" RANKS OF NOTORIETY",640,750);
+  c.textAlign="left";
+}
+
+/* ================= dossier shots ================= */
+function stageCommon(){
+  best=0;newGame();shotMode=true;$("endOverlay").style.display="none";$("pick").style.display="none";
+  $("board").style.display="none";$("coverScene").style.display="none";$("chartScene").style.display="none";
+  $("toast").style.transition="none";   // deterministic frames: no fade mid-capture
+  $("toast").style.opacity=0;           // clear any toast left over from a previous frame
+}
+function addEnemy(kind,x,y,h,hull){
+  const base=kind==="voc"?{name:"VOC Galley",hull:95,max:95,spd:92,pow:7,col:"#2b3a67"}:{name:"Pirate Perahu",hull:48,max:48,spd:128,pow:4,col:"#7a2d1d"};
+  const e={x,y,h,hull:hull||base.hull,max:base.max,spd:base.spd,pow:base.pow,name:base.name,col:base.col,fireT:3,flee:0,dead:false,sinkT:0,
+    captain:"",capIdx:-1,ship:base.name,bounty:0,crew:kind==="voc"?48:32,kind};
+  enemies.push(e);return e;
+}
+window.GOLDWAKE={runShot(n){
+  stageCommon();
+  if(n===1){
+    /* COVER: the broadside moment, staged from a rich mid-voyage state */
+    G.t=196;G.storm=134;G.score=12480;G.legScores=[5200,4380,2900];G.postsCalled=2;POSTS[0].visited=true;POSTS[1].visited=true;
+    G.sunk=2;G.captainsTaken=2;G.boardWins=1;G.portsMade=6;G.commIdx=5;G.commDone=5;G.dist=9.8;G.maxMult=8;
+    G.shots=14;G.hits=31;G.longest=410;G.cleanTurns=4;
+    G.cargo={"NUTMEG":6,"MACE":4,"CLOVES":4,"PEPPER":3,"SILK":2,"SALT PORK":3};G.cargoTons=22;
+    G.feats={blood:1,prize:1,sharp:1,dead:1,ports:1};
+    PORTS.forEach((p,i)=>{if(i<6)p.made=true;});
+    P.gold=34;P.hull=88;P.guns=4;P.x=1900;P.y=1000;P.h=1.2;P.spd=172;P.sail=1;P.heel=0.42;wind.dir=2.36;wind.spd=14;
+    addEnemy("voc",P.x+700,P.y-260,P.h+2.6);
+    radio("Sail ho! She means us harm, Captain. Guns are loaded.");
+  }else if(n===2){
+    /* THE CHART: the whole sea, its ports, its wanted captains */
+    G.score=12480;G.portsMade=6;G.commIdx=5;G.commDone=5;
+    PORTS.forEach((p,i)=>{if(i<6)p.made=true;});
+    P.x=2050;P.y=1120;P.h=1.2;wind.dir=2.36;
+  }else if(n===3){
+    /* BOARDING: round three against Captain Speelman, played by the real boarding rules */
+    G.t=42;G.storm=288;G.score=3480;G.legScores=[1900,1580,0];G.postsCalled=1;POSTS[0].visited=true;
+    P.gold=40;P.hull=92;P.x=1500;P.y=900;P.h=-0.7;P.spd=0;P.sail=0.6;P.heel=0.1;wind.dir=0.2;
+    const e=addEnemy("voc",P.x+120,P.y+40,P.h-2.2,70);
+    e.captain="Heer Cornelis Speelman";e.capIdx=6;e.ship="Speelman";e.bounty=1200;e.crew=48;e.kind="voc";
+    G.enemyClose=true;
+    startBoarding(e);
+    vrng=mulberry(777);
+    boardChoice(0);boardChoice(2);
+    radio("Grapples away, Captain! Speelman fights for his ship!");
+  }else if(n===4){
+    /* THE PRIZE LANDED: the full voyage report */
+    G.score=5200;G.legScores=[2100,1700,1400];G.sunk=4;G.postsCalled=2;G.cleanTurns=5;G.grounded=0;
+    G.boardWins=1;G.captainsTaken=2;G.portsMade=7;G.dist=13.4;G.maxMult=8;G.shots=21;G.hits=17;G.longest=428;
+    G.cargo={"NUTMEG":5,"MACE":3,"CLOVES":3,"PEPPER":2};G.cargoTons=13;
+    PORTS.forEach((p,i)=>{if(i<7)p.made=true;});
+    POSTS[0].visited=true;POSTS[1].visited=true;
+    P.gold=37;P.hull=84;G.storm=193;P.x=PORT.x-70;P.y=PORT.y+46;P.h=-0.8;G.t=288;
+    const hr=mulberry(777);G.hist=[];
+    for(let i=0;i<120;i++){const ph=i/120;
+      G.hist.push({spd:clamp(95+Math.sin(ph*9)*42+Math.sin(ph*23)*17+hr()*10,8,172),heel:clamp(0.34+0.27*Math.sin(ph*7+1)+hr()*0.06,0.03,0.95)});}
+    G.events=[{t:26,k:"wind"},{t:44,k:"post"},{t:63,k:"sunk"},{t:82,k:"wind"},{t:98,k:"post"},{t:150,k:"board"},{t:196,k:"sunk"},{t:240,k:"sunk"}];
+    endGame(true);
+  }
+  const seed=5000+n;
+  const render=()=>{vrng=mulberry(seed);drawAll();
+    if(n===1)drawCover();else if(n===2)drawChart();else if(n===3)syncBoard();};
+  render();render();
+}};
+/* ================= init ================= */
+function fit(){
+  const s=Math.min(innerWidth/1280,innerHeight/800),scEl=$("scaler");
+  scEl.style.transform="scale("+s+")";
+  scEl.style.marginLeft=Math.max(0,(innerWidth-1280*s)/2)+"px";
+  scEl.style.marginTop=Math.max(0,(innerHeight-800*s)/2)+"px";
+  /* backing store follows fit scale x devicePixelRatio (stays 1 at the 1280x800 dossier size, dpr 1) */
+  const K=Math.max(1,Math.min(3,Math.floor(s*(window.devicePixelRatio||1)+0.5)));
+  if(K!==GWK){GWK=K;
+    document.querySelectorAll("canvas").forEach(cv=>{
+      if(!cv.dataset.lw){cv.dataset.lw=cv.width;cv.dataset.lh=cv.height;}
+      cv.width=+cv.dataset.lw*K;cv.height=+cv.dataset.lh*K;
+      cv.style.width=cv.dataset.lw+"px";cv.style.height=cv.dataset.lh+"px";
+    });
+    drawAll();
+  }
+}
+window.addEventListener("resize",fit);
+buildPanels();newGame();
+radio("Sails on the horizon, Captain. Pirates from the south, a VOC galley ahead. Carry the gold to Banda Neira.");
+fit();drawAll();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

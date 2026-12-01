@@ -1,0 +1,26 @@
+[
+ {
+  "name": "1-broadside.jpg",
+  "shot": 1,
+  "shows": "Cover: side-view broadside spectacle, giant headline, mini chart + compass panels, crew/cargo/guns panels, captains-feats-ports-letters tiles",
+  "via": "GOLDWAKE.runShot(1)"
+ },
+ {
+  "name": "2-chart.jpg",
+  "shot": 2,
+  "shows": "The chart of the Banda Sea: 10 named ports, wanted posters with bounties, the six waters panel, content counted in big numbers",
+  "via": "GOLDWAKE.runShot(2)"
+ },
+ {
+  "name": "3-boarding.jpg",
+  "shot": 3,
+  "shows": "Boarding action, round 3 of 3 vs Captain Speelman: crew bars, narrative round log, three labelled moves",
+  "via": "GOLDWAKE.runShot(3)"
+ },
+ {
+  "name": "4-end.jpg",
+  "shot": 4,
+  "shows": "Three-panel voyage report: plunder manifest, voyage chart + stat tiles, notoriety ladder, grade S, final score 30,408",
+  "via": "GOLDWAKE.runShot(4)"
+ }
+]
